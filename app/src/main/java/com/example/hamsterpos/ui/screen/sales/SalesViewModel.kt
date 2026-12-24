@@ -44,23 +44,20 @@ class SalesViewModel(
         val totalAmount = billItems.sumOf { it.pricePerUnit * it.quantity }
 
         viewModelScope.launch {
-            // 1. สร้างและบันทึก Transaction หลัก และรับ ID ที่ถูกสร้างขึ้นมาใหม่
+            // 1. สร้าง Transaction หลัก
             val newTransaction = Transaction(totalAmount = totalAmount, paymentMethod = paymentMethod)
-            // หมายเหตุ: เราต้องไปแก้ Dao ให้คืนค่า Long กลับมาด้วย
-            val transactionId = transactionDao.insertAndGetId(newTransaction)
-
             // 2. แปลง BillItem เป็น TransactionItem
             val transactionItems = billItems.map { billItem ->
                 TransactionItem(
-                    transactionId = transactionId,
+                    transactionId = 0, // insertSale ใส่เลขจริงให้
                     productName = billItem.name,
                     pricePerUnit = billItem.pricePerUnit,
                     quantity = billItem.quantity
                 )
             }
 
-            // 3. บันทึกรายการสินค้าทั้งหมด
-            transactionItemDao.insertAll(transactionItems)
+            // 3. บันทึกทั้งบิลใน transaction เดียว
+            transactionDao.insertSale(newTransaction, transactionItems)
         }
     }
 }
