@@ -18,9 +18,9 @@ class ProductManagementViewModel(private val productDao: ProductDao) : ViewModel
             initialValue = listOf()
         )
 
-    fun addProduct(name: String, price: Double) {
+    fun addProduct(name: String, priceSatang: Long) {
         viewModelScope.launch {
-            productDao.insertProduct(Product(name = name, price = price))
+            productDao.insertProduct(Product(name = name, priceSatang = priceSatang))
         }
     }
 

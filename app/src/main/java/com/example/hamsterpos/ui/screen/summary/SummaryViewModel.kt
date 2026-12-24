@@ -1,5 +1,6 @@
 package com.example.hamsterpos.ui.screen.summary
 
+import com.example.hamsterpos.data.model.PaymentMethod
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.hamsterpos.data.dao.ExpenseDao
@@ -14,10 +15,10 @@ import java.util.Calendar
 
 // Data class สำหรับเก็บสถานะของ UI หน้าสรุปยอด
 data class SummaryUiState(
-    val totalSales: Double = 0.0,
-    val cashSales: Double = 0.0,
-    val qrSales: Double = 0.0,
-    val totalExpenses: Double = 0.0, // สำหรับอนาคต
+    val totalSales: Long = 0L,
+    val cashSales: Long = 0L,
+    val qrSales: Long = 0L,
+    val totalExpenses: Long = 0L, // สำหรับอนาคต
     val recentTransactions: List<Transaction> = listOf()
 )
 
@@ -49,15 +50,15 @@ class SummaryViewModel(
     val summaryUiState: StateFlow<SummaryUiState> =
         transactionDao.getTransactionsForDay(todayStart, todayEnd)
             .combine(expenseDao.getTotalExpensesForDay(todayStart, todayEnd)) { transactions, totalExpenses ->
-                val total = transactions.sumOf { it.totalAmount }
-                val cash = transactions.filter { it.paymentMethod == "เงินสด" }.sumOf { it.totalAmount }
-                val qr = transactions.filter { it.paymentMethod == "สแกน QR" }.sumOf { it.totalAmount }
+                val total = transactions.sumOf { it.totalSatang }
+                val cash = transactions.filter { it.paymentMethod == PaymentMethod.CASH }.sumOf { it.totalSatang }
+                val qr = transactions.filter { it.paymentMethod == PaymentMethod.QR }.sumOf { it.totalSatang }
 
                 SummaryUiState(
                     totalSales = total,
                     cashSales = cash,
                     qrSales = qr,
-                    totalExpenses = totalExpenses ?: 0.0, // ถ้าไม่มีรายจ่าย ให้เป็น 0.0
+                    totalExpenses = totalExpenses ?: 0L, // ถ้าไม่มีรายจ่าย ให้เป็น 0
                     recentTransactions = transactions.take(3)
                 )
             }

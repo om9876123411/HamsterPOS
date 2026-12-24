@@ -3,6 +3,6 @@ package com.example.hamsterpos.data.model
 data class BillItem(
     val id: Int,
     val name: String,
-    val pricePerUnit: Double,
+    val unitPriceSatang: Long,
     var quantity: Int
 )

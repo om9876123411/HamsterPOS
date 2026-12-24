@@ -23,6 +23,6 @@ interface ExpenseDao {
     @Query("SELECT * from expenses WHERE id = :id")
     fun getExpense(id: Int): Flow<Expense>
 
-    @Query("SELECT SUM(amount) FROM expenses WHERE createdAt BETWEEN :startTime AND :endTime")
-    fun getTotalExpensesForDay(startTime: Long, endTime: Long): Flow<Double?> // ใช้ Double? เพราะอาจจะไม่มีรายจ่าย (NULL)
+    @Query("SELECT SUM(amountSatang) FROM expenses WHERE createdAt BETWEEN :startTime AND :endTime")
+    fun getTotalExpensesForDay(startTime: Long, endTime: Long): Flow<Long?> // ใช้ Long? เพราะอาจจะไม่มีรายจ่าย (NULL)
 }

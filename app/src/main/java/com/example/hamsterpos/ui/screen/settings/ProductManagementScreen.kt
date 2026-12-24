@@ -1,5 +1,6 @@
 package com.example.hamsterpos.ui.screen.settings
 
+import com.example.hamsterpos.domain.Money
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -87,7 +88,7 @@ fun ProductManagementScreen(
                 if (productToEdit == null) {
                     viewModel.addProduct(name, price)
                 } else {
-                    viewModel.updateProduct(productToEdit!!.copy(name = name, price = price))
+                    viewModel.updateProduct(productToEdit!!.copy(name = name, priceSatang = price))
                 }
                 showDialog = false
             }
@@ -110,7 +111,7 @@ fun ProductListItem(product: Product, onEdit: () -> Unit, onDelete: () -> Unit) 
             Column(modifier = Modifier.weight(1f)) {
                 Text(product.name, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "${NumberFormat.getCurrencyInstance(Locale("th", "TH")).format(product.price)}",
+                    "${Money.baht(product.priceSatang)}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -129,10 +130,10 @@ fun ProductListItem(product: Product, onEdit: () -> Unit, onDelete: () -> Unit) 
 fun AddEditProductDialog(
     product: Product?,
     onDismiss: () -> Unit,
-    onConfirm: (String, Double) -> Unit
+    onConfirm: (String, Long) -> Unit
 ) {
     var name by remember { mutableStateOf(product?.name ?: "") }
-    var price by remember { mutableStateOf(product?.price?.toString() ?: "") }
+    var price by remember { mutableStateOf(product?.priceSatang?.let { Money.plain(it) } ?: "") }
     var isError by remember { mutableStateOf(false) }
 
     AlertDialog(
@@ -158,9 +159,9 @@ fun AddEditProductDialog(
         },
         confirmButton = {
             Button(onClick = {
-                val priceDouble = price.toDoubleOrNull()
-                if (name.isNotBlank() && priceDouble != null) {
-                    onConfirm(name, priceDouble)
+                val priceSatang = Money.parse(price)
+                if (name.isNotBlank() && priceSatang != null) {
+                    onConfirm(name, priceSatang)
                 } else {
                     isError = true
                 }

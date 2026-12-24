@@ -17,9 +17,9 @@ class ExpenseViewModel(private val expenseDao: ExpenseDao) : ViewModel() {
             initialValue = listOf()
         )
 
-    fun addExpense(description: String, amount: Double) {
+    fun addExpense(description: String, amountSatang: Long) {
         viewModelScope.launch {
-            expenseDao.insertExpense(Expense(description = description, amount = amount))
+            expenseDao.insertExpense(Expense(description = description, amountSatang = amountSatang))
         }
     }
 

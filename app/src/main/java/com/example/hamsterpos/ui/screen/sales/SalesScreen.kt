@@ -1,6 +1,8 @@
 // Path: app/src/main/java/com/example/hamsterpos/ui/screen/sales/SalesScreen.kt
 package com.example.hamsterpos.ui.screen.sales
 
+import com.example.hamsterpos.data.model.PaymentMethod
+import com.example.hamsterpos.domain.Money
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
 import androidx.compose.animation.AnimatedVisibility
@@ -77,7 +79,7 @@ fun SalesScreen(
 ) {
     val billItems = remember { mutableStateListOf<BillItem>() }
     val showQrDialog = remember { mutableStateOf(false) }
-    val totalAmount = remember { derivedStateOf { billItems.sumOf { it.pricePerUnit * it.quantity } } }
+    val totalAmount = remember { derivedStateOf { billItems.sumOf { it.unitPriceSatang * it.quantity } } }
 
     val quickSaleProducts by viewModel.allProducts.collectAsState()
     val shopInfo by viewModel.shopInfo.collectAsState()
@@ -101,11 +103,11 @@ fun SalesScreen(
         if (existingItem != null) {
             updateItemQuantity(product.name, 1)
         } else {
-            billItems.add(BillItem(id = Random.nextInt(), name = product.name, pricePerUnit = product.price, quantity = 1))
+            billItems.add(BillItem(id = Random.nextInt(), name = product.name, unitPriceSatang = product.priceSatang, quantity = 1))
         }
     }
 
-    fun completeSale(paymentMethod: String) {
+    fun completeSale(paymentMethod: PaymentMethod) {
         viewModel.completeSale(billItems.toList(), paymentMethod)
         billItems.clear()
     }
@@ -127,7 +129,7 @@ fun SalesScreen(
             onProductClick = { product -> addItemToBill(product) }
         )
         ActionButtons(
-            onCashClick = { if (billItems.isNotEmpty()) completeSale("เงินสด") },
+            onCashClick = { if (billItems.isNotEmpty()) completeSale(PaymentMethod.CASH) },
             onQrClick = { if (billItems.isNotEmpty()) showQrDialog.value = true }
         )
     }
@@ -139,7 +141,7 @@ fun SalesScreen(
 //            if (PaymentNotificationListener.lastReceivedAmount == totalAmount.value) {
 //                PaymentNotificationListener.lastReceivedAmount = null // เคลียร์ค่า
 //                showQrDialog.value = false
-//                completeSale("สแกน QR")
+//                completeSale(PaymentMethod.QR)
 //                break // ออกจาก Loop
 //            }
 //            delay(1500) // รอ 1 วินาทีแล้วเช็คใหม่
@@ -163,7 +165,7 @@ fun SalesScreen(
             data.add(f("29", f("00", "A000000677010111") + f(targetType, formattedTarget)))
             data.add(f("58", "TH"))
             data.add(f("53", "764"))
-            data.add(f("54", String.format(Locale.US, "%.2f", totalAmount.value)))
+            data.add(f("54", Money.plain(totalAmount.value)))
             val dataToCrc = data.joinToString("") + "6304"
             val crc = crc16(dataToCrc)
             dataToCrc + String.format(Locale.US, "%04X", crc).uppercase()
@@ -174,7 +176,7 @@ fun SalesScreen(
             amount = totalAmount.value,
             onConfirm = {
                 showQrDialog.value = false
-                completeSale("สแกน QR")
+                completeSale(PaymentMethod.QR)
             },
             onDismiss = { showQrDialog.value = false }
         )
@@ -183,7 +185,7 @@ fun SalesScreen(
 
 // --- Sub-Composable: QrCodeDialog ---
 @Composable
-fun QrCodeDialog(qrBitmap: Bitmap?, amount: Double, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+fun QrCodeDialog(qrBitmap: Bitmap?, amount: Long, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         Card(
             shape = RoundedCornerShape(16.dp),
@@ -212,7 +214,7 @@ fun QrCodeDialog(qrBitmap: Bitmap?, amount: Double, onConfirm: () -> Unit, onDis
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "ยอดชำระ: ${NumberFormat.getCurrencyInstance(Locale("th", "TH")).format(amount)}",
+                    text = "ยอดชำระ: ${Money.baht(amount)}",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -239,11 +241,10 @@ fun QrCodeDialog(qrBitmap: Bitmap?, amount: Double, onConfirm: () -> Unit, onDis
 fun BillDisplay(
     modifier: Modifier = Modifier,
     items: List<BillItem>,
-    total: Double,
+    total: Long,
     onClearBill: () -> Unit,
     onQuantityChange: (productName: String, change: Int) -> Unit
 ) {
-    val currencyFormat = remember { NumberFormat.getCurrencyInstance(Locale("th", "TH")) }
 
     Card(
         modifier = modifier.fillMaxWidth().padding(12.dp),
@@ -254,7 +255,7 @@ fun BillDisplay(
         Column(modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp, horizontal = 24.dp)) {
                 Text(
-                    text = currencyFormat.format(total),
+                    text = Money.baht(total),
                     // [FIXED] ใช้ขนาดจาก Dimens
                     fontSize = LocalAppDimens.current.displayTotal,
                     fontWeight = FontWeight.ExtraBold,
@@ -307,7 +308,7 @@ fun BillListItem(item: BillItem, onIncrease: () -> Unit, onDecrease: () -> Unit)
             )
         }
         Text(
-            text = "%.2f".format(item.pricePerUnit * item.quantity),
+            text = Money.number(item.unitPriceSatang * item.quantity),
             fontWeight = FontWeight.SemiBold,
             // [FIXED] ใช้ขนาดจาก Dimens
             fontSize = LocalAppDimens.current.displayTotal,
@@ -387,7 +388,7 @@ fun QuickItemButton(product: Product, onClick: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "${NumberFormat.getNumberInstance().format(product.price)}.-",
+                text = "${Money.number(product.priceSatang).removeSuffix(".00")}.-",
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.primary
             )

@@ -1,5 +1,6 @@
 package com.example.hamsterpos.ui.screen.settings
 
+import com.example.hamsterpos.domain.Money
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -92,7 +93,7 @@ fun ExpenseListItem(expense: Expense, onDelete: () -> Unit, onClick: () -> Unit)
                 Text(expense.description, style = MaterialTheme.typography.titleMedium)
                 Text(dateFormat.format(Date(expense.createdAt)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Text(NumberFormat.getCurrencyInstance(Locale("th", "TH")).format(expense.amount), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
+            Text(Money.baht(expense.amountSatang), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
             IconButton(onClick = onDelete) {
                 Icon(Icons.Default.Delete, "Delete", tint = MaterialTheme.colorScheme.error)
             }
@@ -101,7 +102,7 @@ fun ExpenseListItem(expense: Expense, onDelete: () -> Unit, onClick: () -> Unit)
 }
 
 @Composable
-fun AddExpenseDialog(onDismiss: () -> Unit, onConfirm: (String, Double) -> Unit) {
+fun AddExpenseDialog(onDismiss: () -> Unit, onConfirm: (String, Long) -> Unit) {
     var description by remember { mutableStateOf("") }
     var amount by remember { mutableStateOf("") }
     var isError by remember { mutableStateOf(false) }
@@ -129,9 +130,9 @@ fun AddExpenseDialog(onDismiss: () -> Unit, onConfirm: (String, Double) -> Unit)
         },
         confirmButton = {
             Button(onClick = {
-                val amountDouble = amount.toDoubleOrNull()
-                if (description.isNotBlank() && amountDouble != null) {
-                    onConfirm(description, amountDouble)
+                val amountSatang = Money.parse(amount)
+                if (description.isNotBlank() && amountSatang != null) {
+                    onConfirm(description, amountSatang)
                 } else { isError = true }
             }) { Text("บันทึก") }
         },

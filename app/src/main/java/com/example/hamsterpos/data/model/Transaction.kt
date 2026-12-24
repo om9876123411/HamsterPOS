@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 data class Transaction(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
-    val totalAmount: Double,
-    val paymentMethod: String, // "cash" or "qr"
+    val totalSatang: Long,
+    val paymentMethod: PaymentMethod,
     val createdAt: Long = System.currentTimeMillis()
 )

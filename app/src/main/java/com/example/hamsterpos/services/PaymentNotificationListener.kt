@@ -1,5 +1,6 @@
 package com.example.hamsterpos.services
 
+import com.example.hamsterpos.domain.Money
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import java.util.regex.Pattern
@@ -9,7 +10,7 @@ class PaymentNotificationListener : NotificationListenerService() {
     // object ที่จะเก็บข้อมูลการชำระเงินล่าสุดที่ตรวจพบ
     // ในแอปจริง ควรใช้ BroadcastReceiver หรือ Flow เพื่อสื่อสารกับ UI
     companion object {
-        var lastReceivedAmount: Double? = null
+        var lastReceivedAmount: Long? = null
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
@@ -31,8 +32,8 @@ class PaymentNotificationListener : NotificationListenerService() {
             val matcher = pattern.matcher(title + text)
 
             if (matcher.find()) {
-                val amountString = matcher.group(1)?.replace(",", "")
-                val amount = amountString?.toDoubleOrNull()
+                val amountString = matcher.group(1)
+                val amount = amountString?.let { Money.parse(it) }
                 if (amount != null) {
                     // เก็บค่าที่ดึงได้ไว้
                     lastReceivedAmount = amount

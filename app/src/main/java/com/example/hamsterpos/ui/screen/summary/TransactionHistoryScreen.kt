@@ -1,6 +1,7 @@
 // Path: app/src/main/java/com/example/hamsterpos/ui/screen/summary/TransactionHistoryScreen.kt
 package com.example.hamsterpos.ui.screen.summary
 
+import com.example.hamsterpos.domain.Money
 import android.app.Activity
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -121,7 +122,6 @@ fun TransactionHistoryScreen(
 @Composable
 fun TransactionHistoryItem(transaction: Transaction, onClick: () -> Unit) {
     val dateFormat = remember { SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()) }
-    val currencyFormat = remember { NumberFormat.getCurrencyInstance(Locale("th", "TH")) }
 
     Card(
         modifier = Modifier
@@ -148,13 +148,13 @@ fun TransactionHistoryItem(transaction: Transaction, onClick: () -> Unit) {
             }
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    currencyFormat.format(transaction.totalAmount),
+                    Money.baht(transaction.totalSatang),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    transaction.paymentMethod,
+                    transaction.paymentMethod.label,
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

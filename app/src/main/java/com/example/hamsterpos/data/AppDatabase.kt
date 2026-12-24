@@ -16,7 +16,7 @@ import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.data.model.TransactionItem
 
 // [แก้ไข] เพิ่ม TransactionItem::class และเปลี่ยน version เป็น 2
-@Database(entities = [ShopInfo::class, Product::class, Transaction::class, Expense::class, TransactionItem::class], version = 2, exportSchema = true)
+@Database(entities = [ShopInfo::class, Product::class, Transaction::class, Expense::class, TransactionItem::class], version = 3, exportSchema = true)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun shopInfoDao(): ShopInfoDao

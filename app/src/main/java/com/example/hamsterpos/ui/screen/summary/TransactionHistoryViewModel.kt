@@ -1,5 +1,6 @@
 package com.example.hamsterpos.ui.screen.summary
 
+import com.example.hamsterpos.domain.Money
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.hamsterpos.data.dao.TransactionDao
@@ -36,8 +37,8 @@ class TransactionHistoryViewModel(private val transactionDao: TransactionDao) : 
                 append(transaction.id).append(",")
                 append(dateFormat.format(date)).append(",")
                 append(timeFormat.format(date)).append(",")
-                append(transaction.totalAmount).append(",")
-                append(transaction.paymentMethod).append("\n")
+                append(Money.plain(transaction.totalSatang)).append(",")
+                append(transaction.paymentMethod.label).append("\n")
             }
         }
     }

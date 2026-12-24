@@ -1,5 +1,6 @@
 package com.example.hamsterpos.ui.screen.summary
 
+import com.example.hamsterpos.domain.Money
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -69,7 +70,7 @@ fun TransactionDetailItem(item: TransactionItem) {
             style = MaterialTheme.typography.bodyLarge
         )
         Text(
-            text = "%.2f".format(item.pricePerUnit * item.quantity),
+            text = Money.number(item.unitPriceSatang * item.quantity),
             style = MaterialTheme.typography.bodyLarge
         )
     }

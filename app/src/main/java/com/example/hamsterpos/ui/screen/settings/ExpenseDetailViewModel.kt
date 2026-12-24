@@ -20,12 +20,12 @@ class ExpenseDetailViewModel(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = Expense(description = "", amount = 0.0) // ค่าเริ่มต้น
+            initialValue = Expense(description = "", amountSatang = 0L) // ค่าเริ่มต้น
         )
 
-    fun updateExpense(description: String, amount: Double) {
+    fun updateExpense(description: String, amountSatang: Long) {
         viewModelScope.launch {
-            val updatedExpense = uiState.value.copy(description = description, amount = amount)
+            val updatedExpense = uiState.value.copy(description = description, amountSatang = amountSatang)
             expenseDao.updateExpense(updatedExpense)
         }
     }

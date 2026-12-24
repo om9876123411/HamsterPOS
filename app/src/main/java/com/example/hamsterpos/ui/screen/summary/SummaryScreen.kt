@@ -1,6 +1,7 @@
 // Path: app/src/main/java/com/example/hamsterpos/ui/screen/summary/SummaryScreen.kt
 package com.example.hamsterpos.ui.screen.summary
 
+import com.example.hamsterpos.domain.Money
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -79,7 +80,7 @@ fun SummaryScreen(
 
 // Composable สำหรับแสดงการ์ดสรุปยอดต่างๆ
 @Composable
-private fun SummaryCards(totalSales: Double, cashSales: Double, qrSales: Double, expenses: Double, profit: Double) {
+private fun SummaryCards(totalSales: Long, cashSales: Long, qrSales: Long, expenses: Long, profit: Long) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         SummaryCard(title = "ยอดขายรวม", amount = totalSales, isPrimary = true)
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -95,13 +96,12 @@ private fun SummaryCards(totalSales: Double, cashSales: Double, qrSales: Double,
 
 // Composable สำหรับการ์ดแต่ละใบ
 @Composable
-private fun SummaryCard(modifier: Modifier = Modifier, title: String, amount: Double, isPrimary: Boolean = false, amountColor: Color = MaterialTheme.colorScheme.primary) {
-    val currencyFormat = remember { NumberFormat.getCurrencyInstance(Locale("th", "TH")) }
+private fun SummaryCard(modifier: Modifier = Modifier, title: String, amount: Long, isPrimary: Boolean = false, amountColor: Color = MaterialTheme.colorScheme.primary) {
     Card(modifier = modifier.fillMaxWidth(), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
         Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Text(text = title, style = if (isPrimary) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(modifier = Modifier.height(8.dp))
-            Text(text = currencyFormat.format(amount), style = if (isPrimary) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = if (isPrimary) MaterialTheme.colorScheme.primary else amountColor)
+            Text(text = Money.baht(amount), style = if (isPrimary) MaterialTheme.typography.displaySmall else MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = if (isPrimary) MaterialTheme.colorScheme.primary else amountColor)
         }
     }
 }
@@ -109,7 +109,6 @@ private fun SummaryCard(modifier: Modifier = Modifier, title: String, amount: Do
 // Composable สำหรับการ์ดแสดงประวัติการขายล่าสุด
 @Composable
 private fun TransactionHistoryCard(transactions: List<Transaction>, onClick: () -> Unit) {
-    val currencyFormat = remember { NumberFormat.getNumberInstance(Locale.US).apply { maximumFractionDigits = 2; minimumFractionDigits = 2 } }
 
     Card(
         modifier = Modifier
@@ -130,8 +129,8 @@ private fun TransactionHistoryCard(transactions: List<Transaction>, onClick: () 
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.width(16.dp))
-                        Text(transaction.paymentMethod, modifier = Modifier.weight(1f))
-                        Text("${currencyFormat.format(transaction.totalAmount)} บาท", fontWeight = FontWeight.SemiBold)
+                        Text(transaction.paymentMethod.label, modifier = Modifier.weight(1f))
+                        Text("${Money.number(transaction.totalSatang)} บาท", fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

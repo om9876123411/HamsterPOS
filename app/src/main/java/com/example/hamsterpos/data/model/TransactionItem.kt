@@ -23,7 +23,7 @@ data class TransactionItem(
     val id: Int = 0,
     val transactionId: Long,
     val productName: String,
-    val pricePerUnit: Double,
+    val unitPriceSatang: Long,
     val quantity: Int
 )
 

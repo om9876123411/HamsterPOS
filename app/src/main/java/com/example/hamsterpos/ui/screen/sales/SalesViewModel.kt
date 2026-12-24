@@ -1,5 +1,6 @@
 package com.example.hamsterpos.ui.screen.sales
 
+import com.example.hamsterpos.data.model.PaymentMethod
 import androidx.lifecycle.*
 import com.example.hamsterpos.data.dao.ProductDao
 import com.example.hamsterpos.data.dao.ShopInfoDao
@@ -38,20 +39,20 @@ class SalesViewModel(
         )
 
     // [EDITED] แก้ไขฟังก์ชัน completeSale ให้รับรายการสินค้าเข้ามา และบันทึก TransactionItem
-    fun completeSale(billItems: List<BillItem>, paymentMethod: String) {
+    fun completeSale(billItems: List<BillItem>, paymentMethod: PaymentMethod) {
         if (billItems.isEmpty()) return
 
-        val totalAmount = billItems.sumOf { it.pricePerUnit * it.quantity }
+        val totalSatang = billItems.sumOf { it.unitPriceSatang * it.quantity }
 
         viewModelScope.launch {
             // 1. สร้าง Transaction หลัก
-            val newTransaction = Transaction(totalAmount = totalAmount, paymentMethod = paymentMethod)
+            val newTransaction = Transaction(totalSatang = totalSatang, paymentMethod = paymentMethod)
             // 2. แปลง BillItem เป็น TransactionItem
             val transactionItems = billItems.map { billItem ->
                 TransactionItem(
                     transactionId = 0, // insertSale ใส่เลขจริงให้
                     productName = billItem.name,
-                    pricePerUnit = billItem.pricePerUnit,
+                    unitPriceSatang = billItem.unitPriceSatang,
                     quantity = billItem.quantity
                 )
             }

@@ -8,6 +8,6 @@ data class Expense(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
     val description: String,
-    val amount: Double,
+    val amountSatang: Long,
     val createdAt: Long = System.currentTimeMillis()
 )

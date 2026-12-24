@@ -1,5 +1,6 @@
 package com.example.hamsterpos.ui.screen.settings
 
+import com.example.hamsterpos.domain.Money
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -28,7 +29,7 @@ fun ExpenseDetailScreen(
     LaunchedEffect(expense) {
         if (expense.description.isNotEmpty()) {
             description = expense.description
-            amount = expense.amount.toString()
+            amount = Money.plain(expense.amountSatang)
         }
     }
 
@@ -45,9 +46,9 @@ fun ExpenseDetailScreen(
         },
         floatingActionButton = {
             FloatingActionButton(onClick = {
-                val amountDouble = amount.toDoubleOrNull()
-                if (description.isNotBlank() && amountDouble != null) {
-                    viewModel.updateExpense(description, amountDouble)
+                val amountSatang = Money.parse(amount)
+                if (description.isNotBlank() && amountSatang != null) {
+                    viewModel.updateExpense(description, amountSatang)
                     navController.navigateUp() // กลับไปหน้าก่อนหน้า
                 }
             }) {
