@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.hamsterpos.data.model.Product
+import com.example.hamsterpos.ui.components.ConfirmDialog
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -30,6 +31,7 @@ fun ProductManagementScreen(
     val products by viewModel.allProducts.collectAsState()
     var showDialog by remember { mutableStateOf(false) }
     var productToEdit by remember { mutableStateOf<Product?>(null) }
+    var productToDelete by remember { mutableStateOf<Product?>(null) }
 
     Scaffold(
         topBar = {
@@ -71,8 +73,7 @@ fun ProductManagementScreen(
                             showDialog = true
                         },
                         onDelete = {
-                            // [FIXED] Use the correct 'product' variable
-                            viewModel.deleteProduct(product)
+                            productToDelete = product
                         }
                     )
                 }
@@ -92,6 +93,19 @@ fun ProductManagementScreen(
                 }
                 showDialog = false
             }
+        )
+    }
+
+    productToDelete?.let { product ->
+        ConfirmDialog(
+            title = "ลบสินค้า",
+            message = "ต้องการลบสินค้า \"${product.name}\" ใช่หรือไม่?",
+            confirmText = "ลบ",
+            onConfirm = {
+                viewModel.deleteProduct(product)
+                productToDelete = null
+            },
+            onDismiss = { productToDelete = null }
         )
     }
 }

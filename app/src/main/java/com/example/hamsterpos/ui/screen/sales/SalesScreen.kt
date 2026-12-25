@@ -42,6 +42,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.hamsterpos.data.model.BillItem
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.services.PaymentNotificationListener
+import com.example.hamsterpos.ui.components.ConfirmDialog
 import com.example.hamsterpos.ui.theme.HamsterPOSTheme
 import com.example.hamsterpos.ui.theme.LocalAppDimens
 import com.example.hamsterpos.utils.crc16
@@ -78,6 +79,7 @@ fun SalesScreen(
 ) {
     val billItems by viewModel.billItems.collectAsState()
     val showQrDialog = remember { mutableStateOf(false) }
+    var showClearBillDialog by remember { mutableStateOf(false) }
     val totalAmount = remember(viewModel) { derivedStateOf { billItems.sumOf { it.unitPriceSatang * it.quantity } } }
 
     val quickSaleProducts by viewModel.allProducts.collectAsState()
@@ -92,7 +94,7 @@ fun SalesScreen(
             modifier = Modifier.weight(1.4f), // เพิ่มพื้นที่ให้ส่วนแสดงบิล
             items = billItems,
             total = totalAmount.value,
-            onClearBill = { viewModel.clearBill() },
+            onClearBill = { showClearBillDialog = true },
             onQuantityChange = { productName, change -> viewModel.updateItemQuantity(productName, change) }
         )
         QuickItemsGrid(
@@ -152,6 +154,19 @@ fun SalesScreen(
                 viewModel.completeSale(PaymentMethod.QR)
             },
             onDismiss = { showQrDialog.value = false }
+        )
+    }
+
+    if (showClearBillDialog) {
+        ConfirmDialog(
+            title = "ล้างบิล",
+            message = "ต้องการล้างรายการสินค้าทั้งหมดในบิลใช่หรือไม่?",
+            confirmText = "ล้างบิล",
+            onConfirm = {
+                viewModel.clearBill()
+                showClearBillDialog = false
+            },
+            onDismiss = { showClearBillDialog = false }
         )
     }
 }

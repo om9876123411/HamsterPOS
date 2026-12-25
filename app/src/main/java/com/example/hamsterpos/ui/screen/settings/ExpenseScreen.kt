@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.hamsterpos.data.model.Expense
+import com.example.hamsterpos.ui.components.ConfirmDialog
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
@@ -31,6 +32,7 @@ fun ExpenseScreen(
 ) {
     val expenses by viewModel.allExpenses.collectAsState()
     var showDialog by remember { mutableStateOf(false) }
+    var expenseToDelete by remember { mutableStateOf<Expense?>(null) }
 
     Scaffold(
         topBar = {
@@ -63,7 +65,7 @@ fun ExpenseScreen(
                 items(expenses, key = { it.id }) { expense ->
                     ExpenseListItem(
                         expense = expense,
-                        onDelete = { viewModel.deleteExpense(expense) },
+                        onDelete = { expenseToDelete = expense },
                         onClick = {
                             navController.navigate("expense_detail/${expense.id}")
                         }
@@ -80,6 +82,19 @@ fun ExpenseScreen(
                 viewModel.addExpense(description, amount)
                 showDialog = false
             }
+        )
+    }
+
+    expenseToDelete?.let { expense ->
+        ConfirmDialog(
+            title = "ลบรายจ่าย",
+            message = "ต้องการลบรายจ่าย \"${expense.description}\" ใช่หรือไม่?",
+            confirmText = "ลบ",
+            onConfirm = {
+                viewModel.deleteExpense(expense)
+                expenseToDelete = null
+            },
+            onDismiss = { expenseToDelete = null }
         )
     }
 }
