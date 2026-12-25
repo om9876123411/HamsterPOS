@@ -11,8 +11,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.ui.AppViewModelProvider
 import com.example.hamsterpos.ui.LoadState
@@ -37,10 +39,10 @@ fun ProductManagementScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("จัดการสินค้าขายเร็ว") },
+                title = { Text(stringResource(R.string.products_title)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(Icons.Filled.ArrowBack, "Back")
+                        Icon(Icons.Filled.ArrowBack, stringResource(R.string.common_back))
                     }
                 }
             )
@@ -50,7 +52,7 @@ fun ProductManagementScreen(
                 editingProductId = null // Ensure we're adding a new product
                 showDialog = true
             }) {
-                Icon(Icons.Filled.Add, "Add Product")
+                Icon(Icons.Filled.Add, stringResource(R.string.products_add_cd))
             }
         }
     ) { paddingValues ->
@@ -59,7 +61,7 @@ fun ProductManagementScreen(
             LoadState.Error -> ErrorStateView(Modifier.padding(paddingValues))
             is LoadState.Ready -> if (state.data.isEmpty()) {
                 EmptyStateView(
-                    message = "ยังไม่มีสินค้า\nกดปุ่ม + เพื่อเพิ่มสินค้าชิ้นแรก",
+                    message = stringResource(R.string.products_empty),
                     modifier = Modifier.padding(paddingValues)
                 )
             } else {
@@ -108,9 +110,9 @@ fun ProductManagementScreen(
 
     productToDelete?.let { product ->
         ConfirmDialog(
-            title = "ลบสินค้า",
-            message = "ต้องการลบสินค้า \"${product.name}\" ใช่หรือไม่?",
-            confirmText = "ลบ",
+            title = stringResource(R.string.products_delete_title),
+            message = stringResource(R.string.products_delete_message, product.name),
+            confirmText = stringResource(R.string.common_delete),
             onConfirm = {
                 viewModel.deleteProduct(product)
                 productToDelete = null

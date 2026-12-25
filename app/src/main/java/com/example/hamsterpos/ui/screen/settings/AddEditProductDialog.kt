@@ -6,8 +6,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.domain.Money
 
@@ -23,20 +25,20 @@ fun AddEditProductDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (product == null) "เพิ่มสินค้าใหม่" else "แก้ไขสินค้า") },
+        title = { Text(stringResource(if (product == null) R.string.products_dialog_add_title else R.string.products_dialog_edit_title)) },
         text = {
             Column {
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("ชื่อสินค้า") },
+                    label = { Text(stringResource(R.string.products_name_label)) },
                     isError = name.isBlank() && isError
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(
                     value = price,
                     onValueChange = { price = it },
-                    label = { Text("ราคา") },
+                    label = { Text(stringResource(R.string.products_price_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     isError = price.isBlank() && isError
                 )
@@ -51,12 +53,12 @@ fun AddEditProductDialog(
                     isError = true
                 }
             }) {
-                Text("บันทึก")
+                Text(stringResource(R.string.common_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("ยกเลิก")
+                Text(stringResource(R.string.common_cancel))
             }
         }
     )

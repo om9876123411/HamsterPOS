@@ -8,7 +8,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.Expense
 import com.example.hamsterpos.domain.Money
 import com.example.hamsterpos.ui.Formats
@@ -23,7 +25,7 @@ fun ExpenseListItem(expense: Expense, onDelete: () -> Unit, onClick: () -> Unit)
             }
             Text(Money.baht(expense.amountSatang), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, "Delete", tint = MaterialTheme.colorScheme.error)
+                Icon(Icons.Default.Delete, stringResource(R.string.common_delete_cd), tint = MaterialTheme.colorScheme.error)
             }
         }
     }

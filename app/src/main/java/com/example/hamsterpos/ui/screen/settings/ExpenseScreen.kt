@@ -11,9 +11,11 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.Expense
 import com.example.hamsterpos.ui.AppViewModelProvider
 import com.example.hamsterpos.ui.LoadState
@@ -35,17 +37,17 @@ fun ExpenseScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("บันทึกรายจ่าย") },
+                title = { Text(stringResource(R.string.expenses_title)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(Icons.Filled.ArrowBack, "Back")
+                        Icon(Icons.Filled.ArrowBack, stringResource(R.string.common_back))
                     }
                 }
             )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { showDialog = true }) {
-                Icon(Icons.Filled.Add, "Add Expense")
+                Icon(Icons.Filled.Add, stringResource(R.string.expenses_add_cd))
             }
         }
     ) { paddingValues ->
@@ -54,7 +56,7 @@ fun ExpenseScreen(
             LoadState.Error -> ErrorStateView(Modifier.padding(paddingValues))
             is LoadState.Ready -> if (state.data.isEmpty()) {
                 EmptyStateView(
-                    message = "ยังไม่มีรายจ่าย\nกดปุ่ม + เพื่อบันทึกรายจ่ายแรก",
+                    message = stringResource(R.string.expenses_empty),
                     modifier = Modifier.padding(paddingValues)
                 )
             } else {
@@ -90,9 +92,9 @@ fun ExpenseScreen(
 
     expenseToDelete?.let { expense ->
         ConfirmDialog(
-            title = "ลบรายจ่าย",
-            message = "ต้องการลบรายจ่าย \"${expense.description}\" ใช่หรือไม่?",
-            confirmText = "ลบ",
+            title = stringResource(R.string.expenses_delete_title),
+            message = stringResource(R.string.expenses_delete_message, expense.description),
+            confirmText = stringResource(R.string.common_delete),
             onConfirm = {
                 viewModel.deleteExpense(expense)
                 expenseToDelete = null

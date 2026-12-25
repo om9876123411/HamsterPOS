@@ -9,8 +9,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.PaymentMethod
 import com.example.hamsterpos.domain.Bill
 import com.example.hamsterpos.domain.PromptPayQr
@@ -34,8 +36,8 @@ fun SalesScreen(
     val context = LocalContext.current
 
     LaunchedEffect(viewModel) {
-        viewModel.saleError.collect { message ->
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        viewModel.saleError.collect { messageRes ->
+            Toast.makeText(context, context.getString(messageRes), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -94,9 +96,9 @@ fun SalesScreen(
 
     if (showClearBillDialog) {
         ConfirmDialog(
-            title = "ล้างบิล",
-            message = "ต้องการล้างรายการสินค้าทั้งหมดในบิลใช่หรือไม่?",
-            confirmText = "ล้างบิล",
+            title = stringResource(R.string.sales_clear_bill),
+            message = stringResource(R.string.sales_clear_bill_confirm),
+            confirmText = stringResource(R.string.sales_clear_bill),
             onConfirm = {
                 viewModel.clearBill()
                 showClearBillDialog = false

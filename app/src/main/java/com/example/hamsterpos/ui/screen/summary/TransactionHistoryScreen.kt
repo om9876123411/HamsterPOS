@@ -20,9 +20,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.R
 import com.example.hamsterpos.ui.AppViewModelProvider
 import com.example.hamsterpos.ui.Formats
 import com.example.hamsterpos.ui.LoadState
@@ -55,16 +57,19 @@ fun TransactionHistoryScreen(
                             val content = viewModel.generateCsvContent()
                             withContext(Dispatchers.IO) {
                                 val outputStream = context.contentResolver.openOutputStream(uri)
-                                    ?: throw IOException("ไม่สามารถเปิดไฟล์เพื่อบันทึกได้")
+                                    ?: throw IOException(context.getString(R.string.history_export_open_failed))
                                 outputStream.use { stream ->
                                     stream.write(content.toByteArray(Charsets.UTF_8))
                                 }
                             }
-                            Toast.makeText(context, "ส่งออกไฟล์ CSV สำเร็จ", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.history_export_success), Toast.LENGTH_SHORT).show()
                         } catch (e: Exception) {
                             Toast.makeText(
                                 context,
-                                "ส่งออกไฟล์ CSV ไม่สำเร็จ: ${e.message ?: "เกิดข้อผิดพลาด"}",
+                                context.getString(
+                                    R.string.history_export_failed,
+                                    e.message ?: context.getString(R.string.common_generic_error)
+                                ),
                                 Toast.LENGTH_LONG
                             ).show()
                         }
@@ -77,10 +82,10 @@ fun TransactionHistoryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("ประวัติการขายทั้งหมด") },
+                title = { Text(stringResource(R.string.history_title)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(Icons.Filled.ArrowBack, "Back")
+                        Icon(Icons.Filled.ArrowBack, stringResource(R.string.common_back))
                     }
                 },
                 actions = {
@@ -93,7 +98,7 @@ fun TransactionHistoryScreen(
                         }
                         fileSaverLauncher.launch(intent)
                     }) {
-                        Icon(Icons.Filled.Share, contentDescription = "Export to CSV")
+                        Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.history_export_cd))
                     }
                 }
             )
@@ -104,7 +109,7 @@ fun TransactionHistoryScreen(
             LoadState.Error -> ErrorStateView(Modifier.padding(paddingValues))
             is LoadState.Ready -> if (state.data.isEmpty()) {
                 EmptyStateView(
-                    message = "ยังไม่มีประวัติการขาย",
+                    message = stringResource(R.string.history_empty),
                     modifier = Modifier.padding(paddingValues)
                 )
             } else {

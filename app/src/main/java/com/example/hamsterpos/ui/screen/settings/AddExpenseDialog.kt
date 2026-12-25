@@ -6,8 +6,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.hamsterpos.R
 import com.example.hamsterpos.domain.Money
 
 @Composable
@@ -18,20 +20,20 @@ fun AddExpenseDialog(onDismiss: () -> Unit, onConfirm: (String, Long) -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("บันทึกรายจ่ายใหม่") },
+        title = { Text(stringResource(R.string.expenses_dialog_add_title)) },
         text = {
             Column {
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("คำอธิบาย (เช่น ค่าวัตถุดิบ)") },
+                    label = { Text(stringResource(R.string.expenses_description_hint_label)) },
                     isError = description.isBlank() && isError
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 OutlinedTextField(
                     value = amount,
                     onValueChange = { amount = it },
-                    label = { Text("จำนวนเงิน") },
+                    label = { Text(stringResource(R.string.expenses_amount_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     isError = amount.isBlank() && isError
                 )
@@ -43,8 +45,8 @@ fun AddExpenseDialog(onDismiss: () -> Unit, onConfirm: (String, Long) -> Unit) {
                 if (description.isNotBlank() && amountSatang != null) {
                     onConfirm(description, amountSatang)
                 } else { isError = true }
-            }) { Text("บันทึก") }
+            }) { Text(stringResource(R.string.common_save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("ยกเลิก") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.common_cancel)) } }
     )
 }

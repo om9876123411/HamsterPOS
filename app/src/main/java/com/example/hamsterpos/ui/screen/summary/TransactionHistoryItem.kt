@@ -6,11 +6,14 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.domain.Money
 import com.example.hamsterpos.ui.Formats
+import com.example.hamsterpos.ui.labelRes
 
 @Composable
 fun TransactionHistoryItem(transaction: Transaction, onClick: () -> Unit) {
@@ -27,7 +30,7 @@ fun TransactionHistoryItem(transaction: Transaction, onClick: () -> Unit) {
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "ยอดขาย #${transaction.id}",
+                    text = stringResource(R.string.history_item_title, transaction.id),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -45,7 +48,7 @@ fun TransactionHistoryItem(transaction: Transaction, onClick: () -> Unit) {
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    transaction.paymentMethod.label,
+                    stringResource(transaction.paymentMethod.labelRes()),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

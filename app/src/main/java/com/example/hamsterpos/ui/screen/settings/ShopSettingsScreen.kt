@@ -8,9 +8,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.R
 import com.example.hamsterpos.domain.PromptPayId
 import com.example.hamsterpos.ui.AppViewModelProvider
 
@@ -44,10 +46,10 @@ fun ShopSettingsScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("ตั้งค่าร้านค้า") },
+                title = { Text(stringResource(R.string.shop_settings_title)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(Icons.Filled.ArrowBack, "Back")
+                        Icon(Icons.Filled.ArrowBack, stringResource(R.string.common_back))
                     }
                 }
             )
@@ -61,7 +63,7 @@ fun ShopSettingsScreen(
                     showError = true
                 }
             }) {
-                Icon(Icons.Filled.Check, "Save Settings")
+                Icon(Icons.Filled.Check, stringResource(R.string.shop_settings_save_cd))
             }
         }
     ) { paddingValues ->
@@ -75,16 +77,16 @@ fun ShopSettingsScreen(
             OutlinedTextField(
                 value = shopName,
                 onValueChange = { shopName = it },
-                label = { Text("ชื่อร้านของคุณ") },
+                label = { Text(stringResource(R.string.shop_settings_name_label)) },
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
                 value = promptPayId,
                 onValueChange = { promptPayId = it },
-                label = { Text("ข้อมูล PromptPay (เบอร์มือถือ/เลขบัตร)") },
+                label = { Text(stringResource(R.string.promptpay_label)) },
                 isError = isPromptPayError,
                 supportingText = if (isPromptPayError) {
-                    { Text("ใส่เบอร์มือถือ 10 หลัก หรือเลขบัตร 13 หลัก") }
+                    { Text(stringResource(R.string.promptpay_invalid)) }
                 } else {
                     null
                 },

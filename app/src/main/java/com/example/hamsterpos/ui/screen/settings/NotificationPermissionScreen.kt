@@ -9,8 +9,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.hamsterpos.R
 
 @Composable
 fun NotificationPermissionScreen() {
@@ -22,11 +24,11 @@ fun NotificationPermissionScreen() {
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "เปิดใช้งานการยืนยันอัตโนมัติ",
+            text = stringResource(R.string.notification_permission_title),
             style = androidx.compose.material3.MaterialTheme.typography.headlineSmall
         )
         Text(
-            text = "Hamster POS ต้องการสิทธิ์ในการเข้าถึงการแจ้งเตือนเพื่อตรวจสอบยอดเงินโอนเข้าจากแอปธนาคารของคุณโดยอัตโนมัติ",
+            text = stringResource(R.string.notification_permission_body),
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(16.dp)
         )
@@ -35,7 +37,7 @@ fun NotificationPermissionScreen() {
             val intent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
             context.startActivity(intent)
         }) {
-            Text("ไปที่หน้าตั้งค่า")
+            Text(stringResource(R.string.notification_permission_button))
         }
     }
 }

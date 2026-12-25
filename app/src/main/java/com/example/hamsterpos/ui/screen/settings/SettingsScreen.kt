@@ -8,8 +8,10 @@ import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.hamsterpos.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -17,7 +19,7 @@ fun SettingsScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("ตั้งค่า") }
+                title = { Text(stringResource(R.string.settings_title)) }
             )
         }
     ) { paddingValues ->
@@ -28,7 +30,7 @@ fun SettingsScreen(navController: NavController) {
         ) {
             item {
                 Text(
-                    text = "การจัดการ",
+                    text = stringResource(R.string.settings_section_management),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
@@ -37,8 +39,8 @@ fun SettingsScreen(navController: NavController) {
             item {
                 SettingsMenuItem(
                     icon = Icons.Outlined.Inventory2,
-                    title = "จัดการสินค้าขายเร็ว",
-                    subtitle = "เพิ่ม/ลบ/แก้ไข สินค้าบนหน้าจอหลัก",
+                    title = stringResource(R.string.settings_products_title),
+                    subtitle = stringResource(R.string.settings_products_subtitle),
                     // [EDITED] เพิ่ม onClick
                     onClick = {
                         navController.navigate(com.example.hamsterpos.ui.screen.main.MainScreenTab.ProductManagement.route)
@@ -48,8 +50,8 @@ fun SettingsScreen(navController: NavController) {
             item {
                 SettingsMenuItem(
                     icon = Icons.Outlined.ReceiptLong,
-                    title = "บันทึกรายจ่าย",
-                    subtitle = "บันทึกค่าใช้จ่ายต่างๆ ของร้าน",
+                    title = stringResource(R.string.settings_expenses_title),
+                    subtitle = stringResource(R.string.settings_expenses_subtitle),
                     onClick = {
                         navController.navigate(com.example.hamsterpos.ui.screen.main.MainScreenTab.ExpenseManagement.route)
                     }
@@ -60,7 +62,7 @@ fun SettingsScreen(navController: NavController) {
 
             item {
                 Text(
-                    text = "บัญชี",
+                    text = stringResource(R.string.settings_section_account),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
@@ -69,8 +71,8 @@ fun SettingsScreen(navController: NavController) {
             item {
                 SettingsMenuItem(
                     icon = Icons.Outlined.Store,
-                    title = "ตั้งค่าร้านค้า",
-                    subtitle = "เปลี่ยนชื่อร้านและข้อมูล PromptPay",
+                    title = stringResource(R.string.settings_shop_title),
+                    subtitle = stringResource(R.string.settings_shop_subtitle),
                     onClick = {
                         navController.navigate(com.example.hamsterpos.ui.screen.main.MainScreenTab.ShopSettings.route)
                     }
@@ -79,16 +81,16 @@ fun SettingsScreen(navController: NavController) {
             item {
                 SettingsMenuItem(
                     icon = Icons.Outlined.WorkspacePremium,
-                    title = "อัปเกรดเป็นพรีเมียม",
-                    subtitle = "ปลดล็อกฟีเจอร์ทั้งหมด",
+                    title = stringResource(R.string.settings_premium_title),
+                    subtitle = stringResource(R.string.settings_premium_subtitle),
                     isPremium = true
                 )
             }
             item {
                 SettingsMenuItem(
                     icon = Icons.Outlined.Info,
-                    title = "เกี่ยวกับแอป",
-                    subtitle = "เวอร์ชัน 1.0.0 (Prototype)",
+                    title = stringResource(R.string.settings_about_title),
+                    subtitle = stringResource(R.string.settings_about_subtitle),
                     onClick = {
                         navController.navigate(com.example.hamsterpos.ui.screen.main.MainScreenTab.About.route)
                     }

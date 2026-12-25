@@ -7,11 +7,13 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.hamsterpos.R
 import com.example.hamsterpos.domain.PromptPayId
 import com.example.hamsterpos.ui.AppViewModelProvider
 import com.example.hamsterpos.ui.theme.LocalAppDimens
@@ -34,7 +36,7 @@ fun SetupScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "ยินดีต้อนรับสู่\nHamster POS",
+            text = stringResource(R.string.setup_welcome),
             // [FIXED] ใช้ขนาดจาก Dimens ที่เลือกให้
             fontSize = LocalAppDimens.current.welcomeTitle,
             fontWeight = FontWeight.Bold,
@@ -43,7 +45,7 @@ fun SetupScreen(
             color = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = "มาตั้งค่าร้านของคุณกัน!",
+            text = stringResource(R.string.setup_subtitle),
             fontSize = 18.sp,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(bottom = 48.dp)
@@ -53,24 +55,24 @@ fun SetupScreen(
         OutlinedTextField(
             value = shopName,
             onValueChange = { shopName = it },
-            label = { Text("ชื่อร้านของคุณ (ไม่บังคับ)") },
+            label = { Text(stringResource(R.string.setup_shop_name_label)) },
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedTextField(
             value = promptPayInfo,
             onValueChange = { promptPayInfo = it },
-            label = { Text("ข้อมูล PromptPay (เบอร์มือถือ/เลขบัตร)") },
+            label = { Text(stringResource(R.string.promptpay_label)) },
             isError = isPromptPayError,
             supportingText = if (isPromptPayError) {
-                { Text("ใส่เบอร์มือถือ 10 หลัก หรือเลขบัตร 13 หลัก") }
+                { Text(stringResource(R.string.promptpay_invalid)) }
             } else {
                 null
             },
             modifier = Modifier.fillMaxWidth()
         )
         Text(
-            text = "ข้อมูลนี้จะใช้สร้าง QR Code เท่านั้น",
+            text = stringResource(R.string.setup_promptpay_hint),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(start = 4.dp, top = 4.dp).fillMaxWidth()
@@ -85,7 +87,7 @@ fun SetupScreen(
             modifier = Modifier.fillMaxWidth().height(50.dp),
             enabled = normalizedPromptPay != null
         ) {
-            Text("บันทึกและเริ่มต้นใช้งาน", fontSize = 18.sp)
+            Text(stringResource(R.string.setup_start_button), fontSize = 18.sp)
         }
     }
 }

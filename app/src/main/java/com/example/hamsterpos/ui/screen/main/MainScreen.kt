@@ -16,10 +16,13 @@ import androidx.compose.material.icons.filled.Sell
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Summarize
 import androidx.compose.material3.*
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import com.example.hamsterpos.R
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -40,17 +43,17 @@ import com.example.hamsterpos.ui.screen.summary.TransactionDetailScreen
 import com.example.hamsterpos.ui.screen.summary.TransactionHistoryScreen
 
 // Sealed class สำหรับหน้าจอภายใน MainScreen เพื่อความชัดเจน
-sealed class MainScreenTab(val route: String, val label: String, val icon: ImageVector) {
-    object Sales : MainScreenTab("sales", "ขายของ", Icons.Default.Home)
-    object Summary : MainScreenTab("summary", "สรุปยอด", Icons.Outlined.Summarize)
-    object Settings : MainScreenTab("settings", "ตั้งค่า", Icons.Default.Settings)
-    object ProductManagement : MainScreenTab("product_management", "จัดการสินค้า", Icons.Default.Edit) // Icon ไม่ได้ใช้ แต่ต้องมี
-    object TransactionHistory : MainScreenTab("transaction_history", "ประวัติ", Icons.Default.History) // Icon ไม่ได้ใช้
-    object TransactionDetail : MainScreenTab("transaction_detail/{transactionId}", "รายละเอียด", Icons.Default.AlignVerticalBottom)
-    object ExpenseManagement : MainScreenTab("expense_management", "รายจ่าย", Icons.Default.Sell)
-    object ExpenseDetail : MainScreenTab("expense_detail/{expenseId}", "รายละเอียดรายจ่าย", Icons.Default.Feed)
-    object ShopSettings : MainScreenTab("shop_settings", "ตั้งค่าร้านค้า", Icons.Default.AllInbox)
-    object About : MainScreenTab("about_screen", "เกี่ยวกับแอป", Icons.Default.Info)
+sealed class MainScreenTab(val route: String, @StringRes val labelRes: Int, val icon: ImageVector) {
+    object Sales : MainScreenTab("sales", R.string.tab_sales, Icons.Default.Home)
+    object Summary : MainScreenTab("summary", R.string.tab_summary, Icons.Outlined.Summarize)
+    object Settings : MainScreenTab("settings", R.string.tab_settings, Icons.Default.Settings)
+    object ProductManagement : MainScreenTab("product_management", R.string.tab_product_management, Icons.Default.Edit) // Icon ไม่ได้ใช้ แต่ต้องมี
+    object TransactionHistory : MainScreenTab("transaction_history", R.string.tab_transaction_history, Icons.Default.History) // Icon ไม่ได้ใช้
+    object TransactionDetail : MainScreenTab("transaction_detail/{transactionId}", R.string.tab_transaction_detail, Icons.Default.AlignVerticalBottom)
+    object ExpenseManagement : MainScreenTab("expense_management", R.string.tab_expense_management, Icons.Default.Sell)
+    object ExpenseDetail : MainScreenTab("expense_detail/{expenseId}", R.string.tab_expense_detail, Icons.Default.Feed)
+    object ShopSettings : MainScreenTab("shop_settings", R.string.tab_shop_settings, Icons.Default.AllInbox)
+    object About : MainScreenTab("about_screen", R.string.tab_about, Icons.Default.Info)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -70,9 +73,10 @@ fun MainScreen() {
                 val currentDestination = navBackStackEntry?.destination
 
                 bottomBarItems.forEach { screen ->
+                    val label = stringResource(screen.labelRes)
                     NavigationBarItem(
-                        icon = { Icon(screen.icon, contentDescription = screen.label) },
-                        label = { Text(screen.label) },
+                        icon = { Icon(screen.icon, contentDescription = label) },
+                        label = { Text(label) },
                         selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true,
                         onClick = {
                             navController.navigate(screen.route) {

@@ -13,10 +13,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.TransactionItem
 import com.example.hamsterpos.ui.AppViewModelProvider
 
@@ -31,10 +33,10 @@ fun TransactionDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("รายละเอียดใบเสร็จ") },
+                title = { Text(stringResource(R.string.transaction_detail_title)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(Icons.Filled.ArrowBack, "Back")
+                        Icon(Icons.Filled.ArrowBack, stringResource(R.string.common_back))
                     }
                 }
             )
@@ -60,7 +62,7 @@ fun TransactionDetailItem(item: TransactionItem) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "${item.quantity}x",
+            text = stringResource(R.string.transaction_detail_quantity, item.quantity),
             modifier = Modifier.width(40.dp),
             style = MaterialTheme.typography.bodyLarge,
             fontWeight = FontWeight.Bold

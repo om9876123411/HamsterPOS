@@ -10,10 +10,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.R
 import com.example.hamsterpos.ui.AppViewModelProvider
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,10 +42,10 @@ fun ExpenseDetailScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("แก้ไขรายจ่าย") },
+                title = { Text(stringResource(R.string.expenses_edit_title)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(Icons.Filled.ArrowBack, "Back")
+                        Icon(Icons.Filled.ArrowBack, stringResource(R.string.common_back))
                     }
                 }
             )
@@ -56,7 +58,7 @@ fun ExpenseDetailScreen(
                     navController.navigateUp() // กลับไปหน้าก่อนหน้า
                 }
             }) {
-                Icon(Icons.Filled.Check, "Save Expense")
+                Icon(Icons.Filled.Check, stringResource(R.string.expenses_save_cd))
             }
         }
     ) { paddingValues ->
@@ -70,13 +72,13 @@ fun ExpenseDetailScreen(
             OutlinedTextField(
                 value = description,
                 onValueChange = { description = it },
-                label = { Text("คำอธิบาย") },
+                label = { Text(stringResource(R.string.expenses_description_label)) },
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
                 value = amount,
                 onValueChange = { amount = it },
-                label = { Text("จำนวนเงิน") },
+                label = { Text(stringResource(R.string.expenses_amount_label)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth()
             )

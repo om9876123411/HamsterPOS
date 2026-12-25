@@ -12,17 +12,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.ui.AppViewModelProvider
 import com.example.hamsterpos.ui.Formats
 import com.example.hamsterpos.ui.LoadState
 import com.example.hamsterpos.ui.components.ErrorStateView
 import com.example.hamsterpos.ui.components.LoadingStateView
+import com.example.hamsterpos.ui.labelRes
 import com.example.hamsterpos.ui.screen.main.MainScreenTab
 import com.example.hamsterpos.ui.theme.HamsterPOSTheme
 
@@ -36,7 +39,7 @@ fun SummaryScreen(
     val uiState by viewModel.summaryUiState.collectAsState()
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("สรุปยอดประจำวัน") }) }
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.summary_title)) }) }
     ) { paddingValues ->
         when (val state = uiState) {
             LoadState.Loading -> LoadingStateView(Modifier.padding(paddingValues))
@@ -77,14 +80,14 @@ fun SummaryScreen(
 @Composable
 private fun SummaryCards(totalSales: Long, cashSales: Long, qrSales: Long, expenses: Long, profit: Long) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        SummaryCard(title = "ยอดขายรวม", amount = totalSales, isPrimary = true)
+        SummaryCard(title = stringResource(R.string.summary_total_sales), amount = totalSales, isPrimary = true)
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            SummaryCard(title = "💵 เงินสด", amount = cashSales, modifier = Modifier.weight(1f))
-            SummaryCard(title = "📱 สแกน QR", amount = qrSales, modifier = Modifier.weight(1f))
+            SummaryCard(title = stringResource(R.string.summary_cash_sales), amount = cashSales, modifier = Modifier.weight(1f))
+            SummaryCard(title = stringResource(R.string.summary_qr_sales), amount = qrSales, modifier = Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            SummaryCard(title = "💸 รายจ่าย", amount = expenses, amountColor = Color(0xFFD32F2F), modifier = Modifier.weight(1f))
-            SummaryCard(title = "💰 กำไรเบื้องต้น", amount = profit, amountColor = Color(0xFF388E3C), modifier = Modifier.weight(1f))
+            SummaryCard(title = stringResource(R.string.summary_expenses), amount = expenses, amountColor = Color(0xFFD32F2F), modifier = Modifier.weight(1f))
+            SummaryCard(title = stringResource(R.string.summary_net_profit), amount = profit, amountColor = Color(0xFF388E3C), modifier = Modifier.weight(1f))
         }
     }
 }
@@ -111,11 +114,11 @@ private fun TransactionHistoryCard(transactions: List<Transaction>, onClick: () 
             .clickable(onClick = onClick) // ทำให้การ์ดทั้งใบกดได้
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text("ประวัติการขายล่าสุด", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.summary_recent_transactions), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(16.dp))
 
             if (transactions.isEmpty()) {
-                Text("วันนี้ยังไม่มีการขาย", modifier = Modifier.padding(vertical = 8.dp))
+                Text(stringResource(R.string.summary_empty_today), modifier = Modifier.padding(vertical = 8.dp))
             } else {
                 transactions.forEach { transaction ->
                     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -124,8 +127,8 @@ private fun TransactionHistoryCard(transactions: List<Transaction>, onClick: () 
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.width(16.dp))
-                        Text(transaction.paymentMethod.label, modifier = Modifier.weight(1f))
-                        Text("${Money.number(transaction.totalSatang)} บาท", fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(transaction.paymentMethod.labelRes()), modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.summary_amount_baht, Money.number(transaction.totalSatang)), fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

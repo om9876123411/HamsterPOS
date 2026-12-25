@@ -6,8 +6,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.hamsterpos.R
 import com.example.hamsterpos.ui.theme.LocalAppDimens
 
 // [FIXED] แก้ไขปุ่ม ActionButtons
@@ -29,7 +31,7 @@ fun ActionButtons(onCashClick: () -> Unit, onQrClick: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF27AE60)) // สีเขียวใหม่
         ) {
             Text(
-                "รับเงินสด",
+                stringResource(R.string.sales_cash_button),
                 // [FIXED] ใช้ขนาดจาก Dimens
                 fontSize = LocalAppDimens.current.actionButtonText,
                 fontWeight = FontWeight.Bold,
@@ -46,7 +48,7 @@ fun ActionButtons(onCashClick: () -> Unit, onQrClick: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2980B9)) // สีน้ำเงินใหม่
         ) {
             Text(
-                "สแกน QR จ่าย",
+                stringResource(R.string.sales_qr_button),
                 fontSize = LocalAppDimens.current.actionButtonText,
                 fontWeight = FontWeight.Bold,
                 softWrap = false // ป้องกันการขึ้นบรรทัดใหม่

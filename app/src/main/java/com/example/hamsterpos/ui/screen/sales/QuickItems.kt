@@ -9,10 +9,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.domain.Money
 
@@ -24,7 +26,7 @@ fun QuickItemsGrid(
 ) {
     if (products.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("ยังไม่มีสินค้าขายเร็ว\nไปที่ 'ตั้งค่า' เพื่อเพิ่มสินค้า", textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.sales_empty_quick_items), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     } else {
         LazyVerticalGrid(
@@ -69,7 +71,7 @@ fun QuickItemButton(product: Product, onClick: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "${Money.number(product.priceSatang).removeSuffix(".00")}.-",
+                text = stringResource(R.string.sales_quick_item_price, Money.number(product.priceSatang).removeSuffix(".00")),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.primary
             )

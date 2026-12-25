@@ -2,6 +2,7 @@ package com.example.hamsterpos.ui.screen.sales
 
 import com.example.hamsterpos.data.model.PaymentMethod
 import androidx.lifecycle.*
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.BillItem
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.data.model.ShopInfo
@@ -35,8 +36,8 @@ class SalesViewModel(
 
     private val _isSaving = MutableStateFlow(false)
 
-    private val _saleError = Channel<String>(Channel.BUFFERED)
-    val saleError: Flow<String> = _saleError.receiveAsFlow()
+    private val _saleError = Channel<Int>(Channel.BUFFERED)
+    val saleError: Flow<Int> = _saleError.receiveAsFlow()
 
     val allProducts: StateFlow<List<Product>> = productRepository.getAllProducts()
         .stateIn(
@@ -83,7 +84,7 @@ class SalesViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                _saleError.trySend("บันทึกการขายไม่สำเร็จ")
+                _saleError.trySend(R.string.sales_save_failed)
             } finally {
                 _isSaving.value = false
             }

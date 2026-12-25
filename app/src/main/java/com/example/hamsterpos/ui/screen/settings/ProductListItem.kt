@@ -8,7 +8,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.domain.Money
 
@@ -33,10 +35,10 @@ fun ProductListItem(product: Product, onEdit: () -> Unit, onDelete: () -> Unit) 
                 )
             }
             IconButton(onClick = onEdit) {
-                Icon(Icons.Default.Edit, "Edit")
+                Icon(Icons.Default.Edit, stringResource(R.string.common_edit))
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, "Delete", tint = MaterialTheme.colorScheme.error)
+                Icon(Icons.Default.Delete, stringResource(R.string.common_delete_cd), tint = MaterialTheme.colorScheme.error)
             }
         }
     }

@@ -8,7 +8,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import com.example.hamsterpos.R
 
 @Composable
 fun LoadingStateView(modifier: Modifier = Modifier) {
@@ -20,7 +22,7 @@ fun LoadingStateView(modifier: Modifier = Modifier) {
 @Composable
 fun ErrorStateView(
     modifier: Modifier = Modifier,
-    message: String = "โหลดข้อมูลไม่สำเร็จ"
+    message: String = stringResource(R.string.common_load_error)
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Text(

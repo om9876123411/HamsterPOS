@@ -1,3 +1,132 @@
 <resources>
     <string name="app_name">Hamster POS</string>
+
+    <!-- Common -->
+    <string name="common_cancel">ยกเลิก</string>
+    <string name="common_save">บันทึก</string>
+    <string name="common_delete">ลบ</string>
+    <string name="common_back">Back</string>
+    <string name="common_edit">Edit</string>
+    <string name="common_delete_cd">Delete</string>
+    <string name="common_load_error">โหลดข้อมูลไม่สำเร็จ</string>
+    <string name="common_generic_error">เกิดข้อผิดพลาด</string>
+    <string name="payment_method_cash">เงินสด</string>
+    <string name="payment_method_qr">สแกน QR</string>
+    <string name="promptpay_label">ข้อมูล PromptPay (เบอร์มือถือ/เลขบัตร)</string>
+    <string name="promptpay_invalid">ใส่เบอร์มือถือ 10 หลัก หรือเลขบัตร 13 หลัก</string>
+
+    <!-- Main tabs -->
+    <string name="tab_sales">ขายของ</string>
+    <string name="tab_summary">สรุปยอด</string>
+    <string name="tab_settings">ตั้งค่า</string>
+    <string name="tab_product_management">จัดการสินค้า</string>
+    <string name="tab_transaction_history">ประวัติ</string>
+    <string name="tab_transaction_detail">รายละเอียด</string>
+    <string name="tab_expense_management">รายจ่าย</string>
+    <string name="tab_expense_detail">รายละเอียดรายจ่าย</string>
+    <string name="tab_shop_settings">ตั้งค่าร้านค้า</string>
+    <string name="tab_about">เกี่ยวกับแอป</string>
+
+    <!-- Sales -->
+    <string name="sales_cash_button">รับเงินสด</string>
+    <string name="sales_qr_button">สแกน QR จ่าย</string>
+    <string name="sales_clear_bill">ล้างบิล</string>
+    <string name="sales_clear_bill_confirm">ต้องการล้างรายการสินค้าทั้งหมดในบิลใช่หรือไม่?</string>
+    <string name="sales_empty_bill">เพิ่มสินค้าเพื่อเริ่มการขาย...</string>
+    <string name="sales_item_quantity">จำนวน: %1$d</string>
+    <string name="sales_decrease_quantity">Decrease quantity</string>
+    <string name="sales_increase_quantity">Increase quantity</string>
+    <string name="sales_empty_quick_items">ยังไม่มีสินค้าขายเร็ว\nไปที่ \'ตั้งค่า\' เพื่อเพิ่มสินค้า</string>
+    <string name="sales_quick_item_price">%1$s.-</string>
+    <string name="sales_qr_title">สแกนเพื่อจ่ายเงิน</string>
+    <string name="sales_qr_content_desc">QR Code for payment</string>
+    <string name="sales_qr_missing_promptpay">ยังไม่ได้ตั้งเลขพร้อมเพย์\nไปที่ ตั้งค่า &gt; ข้อมูลร้าน</string>
+    <string name="sales_qr_error">เกิดข้อผิดพลาด\nในการสร้าง QR Code</string>
+    <string name="sales_qr_amount">ยอดชำระ: %1$s</string>
+    <string name="sales_qr_confirm">ยืนยันการชำระเงิน</string>
+    <string name="sales_save_failed">บันทึกการขายไม่สำเร็จ</string>
+
+    <!-- Setup -->
+    <string name="setup_welcome">ยินดีต้อนรับสู่\nHamster POS</string>
+    <string name="setup_subtitle">มาตั้งค่าร้านของคุณกัน!</string>
+    <string name="setup_shop_name_label">ชื่อร้านของคุณ (ไม่บังคับ)</string>
+    <string name="setup_promptpay_hint">ข้อมูลนี้จะใช้สร้าง QR Code เท่านั้น</string>
+    <string name="setup_start_button">บันทึกและเริ่มต้นใช้งาน</string>
+
+    <!-- Settings -->
+    <string name="settings_title">ตั้งค่า</string>
+    <string name="settings_section_management">การจัดการ</string>
+    <string name="settings_products_title">จัดการสินค้าขายเร็ว</string>
+    <string name="settings_products_subtitle">เพิ่ม/ลบ/แก้ไข สินค้าบนหน้าจอหลัก</string>
+    <string name="settings_expenses_title">บันทึกรายจ่าย</string>
+    <string name="settings_expenses_subtitle">บันทึกค่าใช้จ่ายต่างๆ ของร้าน</string>
+    <string name="settings_section_account">บัญชี</string>
+    <string name="settings_shop_title">ตั้งค่าร้านค้า</string>
+    <string name="settings_shop_subtitle">เปลี่ยนชื่อร้านและข้อมูล PromptPay</string>
+    <string name="settings_premium_title">อัปเกรดเป็นพรีเมียม</string>
+    <string name="settings_premium_subtitle">ปลดล็อกฟีเจอร์ทั้งหมด</string>
+    <string name="settings_about_title">เกี่ยวกับแอป</string>
+    <string name="settings_about_subtitle">เวอร์ชัน 1.0.0 (Prototype)</string>
+
+    <!-- Products -->
+    <string name="products_title">จัดการสินค้าขายเร็ว</string>
+    <string name="products_add_cd">Add Product</string>
+    <string name="products_empty">ยังไม่มีสินค้า\nกดปุ่ม + เพื่อเพิ่มสินค้าชิ้นแรก</string>
+    <string name="products_delete_title">ลบสินค้า</string>
+    <string name="products_delete_message">ต้องการลบสินค้า \"%1$s\" ใช่หรือไม่?</string>
+    <string name="products_dialog_add_title">เพิ่มสินค้าใหม่</string>
+    <string name="products_dialog_edit_title">แก้ไขสินค้า</string>
+    <string name="products_name_label">ชื่อสินค้า</string>
+    <string name="products_price_label">ราคา</string>
+
+    <!-- Expenses -->
+    <string name="expenses_title">บันทึกรายจ่าย</string>
+    <string name="expenses_add_cd">Add Expense</string>
+    <string name="expenses_empty">ยังไม่มีรายจ่าย\nกดปุ่ม + เพื่อบันทึกรายจ่ายแรก</string>
+    <string name="expenses_delete_title">ลบรายจ่าย</string>
+    <string name="expenses_delete_message">ต้องการลบรายจ่าย \"%1$s\" ใช่หรือไม่?</string>
+    <string name="expenses_dialog_add_title">บันทึกรายจ่ายใหม่</string>
+    <string name="expenses_description_hint_label">คำอธิบาย (เช่น ค่าวัตถุดิบ)</string>
+    <string name="expenses_amount_label">จำนวนเงิน</string>
+    <string name="expenses_edit_title">แก้ไขรายจ่าย</string>
+    <string name="expenses_save_cd">Save Expense</string>
+    <string name="expenses_description_label">คำอธิบาย</string>
+
+    <!-- Shop Settings -->
+    <string name="shop_settings_title">ตั้งค่าร้านค้า</string>
+    <string name="shop_settings_save_cd">Save Settings</string>
+    <string name="shop_settings_name_label">ชื่อร้านของคุณ</string>
+
+    <!-- About -->
+    <string name="about_title">เกี่ยวกับแอป</string>
+    <string name="about_mascot_cd">Hamster POS Mascot</string>
+    <string name="about_version">เวอร์ชัน 1.0.0 (Beta)</string>
+    <string name="about_description">แอปพลิเคชันคิดเงินที่ง่ายและรวดเร็วที่สุด\nออกแบบมาเพื่อร้านค้ารายย่อยโดยเฉพาะ</string>
+
+    <!-- Notification Permission -->
+    <string name="notification_permission_title">เปิดใช้งานการยืนยันอัตโนมัติ</string>
+    <string name="notification_permission_body">Hamster POS ต้องการสิทธิ์ในการเข้าถึงการแจ้งเตือนเพื่อตรวจสอบยอดเงินโอนเข้าจากแอปธนาคารของคุณโดยอัตโนมัติ</string>
+    <string name="notification_permission_button">ไปที่หน้าตั้งค่า</string>
+
+    <!-- Summary -->
+    <string name="summary_title">สรุปยอดประจำวัน</string>
+    <string name="summary_total_sales">ยอดขายรวม</string>
+    <string name="summary_cash_sales">💵 เงินสด</string>
+    <string name="summary_qr_sales">📱 สแกน QR</string>
+    <string name="summary_expenses">💸 รายจ่าย</string>
+    <string name="summary_net_profit">💰 กำไรเบื้องต้น</string>
+    <string name="summary_recent_transactions">ประวัติการขายล่าสุด</string>
+    <string name="summary_empty_today">วันนี้ยังไม่มีการขาย</string>
+    <string name="summary_amount_baht">%1$s บาท</string>
+
+    <!-- Transaction History & Detail -->
+    <string name="history_title">ประวัติการขายทั้งหมด</string>
+    <string name="history_export_cd">Export to CSV</string>
+    <string name="history_empty">ยังไม่มีประวัติการขาย</string>
+    <string name="history_item_title">ยอดขาย #%1$d</string>
+    <string name="history_export_open_failed">ไม่สามารถเปิดไฟล์เพื่อบันทึกได้</string>
+    <string name="history_export_success">ส่งออกไฟล์ CSV สำเร็จ</string>
+    <string name="history_export_failed">ส่งออกไฟล์ CSV ไม่สำเร็จ: %1$s</string>
+    <string name="transaction_detail_title">รายละเอียดใบเสร็จ</string>
+    <string name="transaction_detail_quantity">%1$dx</string>
 </resources>

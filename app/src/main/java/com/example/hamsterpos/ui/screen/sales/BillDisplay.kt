@@ -15,8 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.hamsterpos.R
 import com.example.hamsterpos.data.model.BillItem
 import com.example.hamsterpos.domain.Money
 import com.example.hamsterpos.ui.theme.LocalAppDimens
@@ -51,13 +53,13 @@ fun BillDisplay(
                     modifier = Modifier.align(Alignment.TopEnd),
                     enabled = items.isNotEmpty()
                 ) {
-                    Text("ล้างบิล")
+                    Text(stringResource(R.string.sales_clear_bill))
                 }
             }
             Divider(color = MaterialTheme.colorScheme.background)
             if (items.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("เพิ่มสินค้าเพื่อเริ่มการขาย...", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.sales_empty_bill), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             } else {
                 LazyColumn(modifier = Modifier.fillMaxWidth()) {
@@ -87,7 +89,7 @@ fun BillListItem(item: BillItem, onIncrease: () -> Unit, onDecrease: () -> Unit)
                 fontSize = LocalAppDimens.current.billItemTitle
             )
             Text(
-                "จำนวน: ${item.quantity}",
+                stringResource(R.string.sales_item_quantity, item.quantity),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -106,14 +108,14 @@ fun BillListItem(item: BillItem, onIncrease: () -> Unit, onDecrease: () -> Unit)
             shape = CircleShape,
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurfaceVariant)
         ) {
-            Icon(Icons.Default.Remove, contentDescription = "Decrease quantity", modifier = Modifier.size(18.dp))
+            Icon(Icons.Default.Remove, contentDescription = stringResource(R.string.sales_decrease_quantity), modifier = Modifier.size(18.dp))
         }
         // ปุ่มเพิ่มจำนวน
         IconButton(
             onClick = onIncrease,
             modifier = Modifier.size(32.dp).background(MaterialTheme.colorScheme.primary, CircleShape)
         ) {
-            Icon(Icons.Default.Add, contentDescription = "Increase quantity", tint = Color.White, modifier = Modifier.size(18.dp))
+            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.sales_increase_quantity), tint = Color.White, modifier = Modifier.size(18.dp))
         }
     }
 }

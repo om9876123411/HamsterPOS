@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -22,10 +23,10 @@ fun AboutScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("เกี่ยวกับแอป") },
+                title = { Text(stringResource(R.string.about_title)) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
-                        Icon(Icons.Filled.ArrowBack, "Back")
+                        Icon(Icons.Filled.ArrowBack, stringResource(R.string.common_back))
                     }
                 }
             )
@@ -41,22 +42,22 @@ fun AboutScreen(navController: NavController) {
         ) {
             Image(
                 painter = painterResource(id = R.drawable.hamster_mascot),
-                contentDescription = "Hamster POS Mascot",
+                contentDescription = stringResource(R.string.about_mascot_cd),
                 modifier = Modifier.size(250.dp) // กำหนดขนาดรูปภาพ
             )
             Text(
-                text = "Hamster POS",
+                text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "เวอร์ชัน 1.0.0 (Beta)",
+                text = stringResource(R.string.about_version),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(24.dp))
             Text(
-                text = "แอปพลิเคชันคิดเงินที่ง่ายและรวดเร็วที่สุด\nออกแบบมาเพื่อร้านค้ารายย่อยโดยเฉพาะ",
+                text = stringResource(R.string.about_description),
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )

@@ -13,10 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import com.example.hamsterpos.R
 import com.example.hamsterpos.domain.Money
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
@@ -53,12 +55,12 @@ fun QrCodeDialog(qrBitmap: Bitmap?, amount: Long, hasPromptPayId: Boolean, onCon
                 modifier = Modifier.padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text("สแกนเพื่อจ่ายเงิน", style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.sales_qr_title), style = MaterialTheme.typography.headlineSmall)
                 Spacer(modifier = Modifier.height(16.dp))
                 if (qrBitmap != null) {
                     Image(
                         bitmap = qrBitmap.asImageBitmap(),
-                        contentDescription = "QR Code for payment",
+                        contentDescription = stringResource(R.string.sales_qr_content_desc),
                         modifier = Modifier.size(220.dp),
                         contentScale = ContentScale.Fit
                     )
@@ -68,14 +70,14 @@ fun QrCodeDialog(qrBitmap: Bitmap?, amount: Long, hasPromptPayId: Boolean, onCon
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            if (!hasPromptPayId) "ยังไม่ได้ตั้งเลขพร้อมเพย์\nไปที่ ตั้งค่า > ข้อมูลร้าน" else "เกิดข้อผิดพลาด\nในการสร้าง QR Code",
+                            stringResource(if (!hasPromptPayId) R.string.sales_qr_missing_promptpay else R.string.sales_qr_error),
                             textAlign = TextAlign.Center
                         )
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "ยอดชำระ: ${Money.baht(amount)}",
+                    text = stringResource(R.string.sales_qr_amount, Money.baht(amount)),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -86,11 +88,11 @@ fun QrCodeDialog(qrBitmap: Bitmap?, amount: Long, hasPromptPayId: Boolean, onCon
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32))
                 ) {
-                    Text("ยืนยันการชำระเงิน")
+                    Text(stringResource(R.string.sales_qr_confirm))
                 }
                 Spacer(modifier = Modifier.height(8.dp))
                 TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                    Text("ยกเลิก", color = Color.Gray)
+                    Text(stringResource(R.string.common_cancel), color = Color.Gray)
                 }
             }
         }
