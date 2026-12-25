@@ -97,13 +97,3 @@ fun SettingsScreen(navController: NavController) {
         }
     }
 }
-
-/*
-@Preview(showBackground = true)
-@Composable
-fun SettingsScreenPreview() {
-    HamsterPOSTheme {
-        SettingsScreen()
-    }
-}
-*/

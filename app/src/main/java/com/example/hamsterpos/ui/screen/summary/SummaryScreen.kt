@@ -18,13 +18,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.hamsterpos.data.model.Transaction
+import com.example.hamsterpos.ui.AppViewModelProvider
+import com.example.hamsterpos.ui.Formats
 import com.example.hamsterpos.ui.LoadState
 import com.example.hamsterpos.ui.components.ErrorStateView
 import com.example.hamsterpos.ui.components.LoadingStateView
 import com.example.hamsterpos.ui.screen.main.MainScreenTab
 import com.example.hamsterpos.ui.theme.HamsterPOSTheme
-import java.text.SimpleDateFormat
-import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -120,7 +120,7 @@ private fun TransactionHistoryCard(transactions: List<Transaction>, onClick: () 
                 transactions.forEach { transaction ->
                     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(transaction.createdAt)),
+                            Formats.time(transaction.createdAt),
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.width(16.dp))

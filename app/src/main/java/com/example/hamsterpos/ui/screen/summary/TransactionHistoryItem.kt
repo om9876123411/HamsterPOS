@@ -4,20 +4,16 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.domain.Money
-import java.text.SimpleDateFormat
-import java.util.*
+import com.example.hamsterpos.ui.Formats
 
 @Composable
 fun TransactionHistoryItem(transaction: Transaction, onClick: () -> Unit) {
-    val dateFormat = remember { SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()) }
-
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -36,7 +32,7 @@ fun TransactionHistoryItem(transaction: Transaction, onClick: () -> Unit) {
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = dateFormat.format(Date(transaction.createdAt)),
+                    text = Formats.dateTime(transaction.createdAt),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

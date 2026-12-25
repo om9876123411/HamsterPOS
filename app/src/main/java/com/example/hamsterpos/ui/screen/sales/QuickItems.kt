@@ -21,7 +21,6 @@ fun QuickItemsGrid(
     modifier: Modifier = Modifier,
     products: List<Product>,
     onProductClick: (Product) -> Unit,
-//    onProductLongClick: (Product) -> Unit
 ) {
     if (products.isEmpty()) {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -39,7 +38,6 @@ fun QuickItemsGrid(
                 QuickItemButton(
                     product = product,
                     onClick = { onProductClick(product) },
-//                    onLongClick = { onProductLongClick(product) }
                 )
             }
         }

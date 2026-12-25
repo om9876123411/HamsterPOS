@@ -13,7 +13,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.hamsterpos.R
 
@@ -45,7 +44,6 @@ fun AboutScreen(navController: NavController) {
                 contentDescription = "Hamster POS Mascot",
                 modifier = Modifier.size(250.dp) // กำหนดขนาดรูปภาพ
             )
-//            Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = "Hamster POS",
                 style = MaterialTheme.typography.headlineLarge,
@@ -62,13 +60,6 @@ fun AboutScreen(navController: NavController) {
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
-            /*
-            Spacer(modifier = Modifier.height(48.dp))
-            Text(
-                text = "พัฒนาโดย", // ใส่ชื่อของคุณตรงนี้ได้เลย
-                style = MaterialTheme.typography.bodySmall
-            )
-             */
         }
     }
 }

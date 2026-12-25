@@ -14,6 +14,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.example.hamsterpos.ui.AppViewModelProvider
 import com.example.hamsterpos.ui.navigation.AppNavigation
 import com.example.hamsterpos.ui.theme.HamsterPOSTheme
 

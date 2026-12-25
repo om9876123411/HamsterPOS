@@ -1,3 +1,4 @@
+package com.example.hamsterpos.ui
 
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.createSavedStateHandle

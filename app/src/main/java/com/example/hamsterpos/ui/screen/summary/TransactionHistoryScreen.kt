@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.ui.AppViewModelProvider
+import com.example.hamsterpos.ui.Formats
 import com.example.hamsterpos.ui.LoadState
 import com.example.hamsterpos.ui.components.EmptyStateView
 import com.example.hamsterpos.ui.components.ErrorStateView
@@ -32,8 +34,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
-import java.text.SimpleDateFormat
-import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,7 +88,7 @@ fun TransactionHistoryScreen(
                         val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                             addCategory(Intent.CATEGORY_OPENABLE)
                             type = "text/csv"
-                            val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+                            val timestamp = Formats.exportTimestamp()
                             putExtra(Intent.EXTRA_TITLE, "hamster_pos_export_$timestamp.csv")
                         }
                         fileSaverLauncher.launch(intent)

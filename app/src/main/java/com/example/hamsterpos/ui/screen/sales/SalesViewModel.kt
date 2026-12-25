@@ -90,20 +90,3 @@ class SalesViewModel(
         }
     }
 }
-
-
-/*
-// Factory สำหรับสร้าง SalesViewModel
-class SalesViewModelFactory(
-    private val productDao: ProductDao,
-    private val transactionDao: TransactionDao,
-    private val shopInfoDao: ShopInfoDao
-) : ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(SalesViewModel::class.java)) {
-            @Suppress("UNCHECKED_CAST")
-            return SalesViewModel(productDao, transactionDao, shopInfoDao) as T
-        }
-        throw IllegalArgumentException("Unknown ViewModel class")
-    }
-}*/

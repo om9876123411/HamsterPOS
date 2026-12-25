@@ -14,6 +14,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.hamsterpos.data.model.PaymentMethod
 import com.example.hamsterpos.domain.Bill
 import com.example.hamsterpos.domain.PromptPayQr
+import com.example.hamsterpos.ui.AppViewModelProvider
 import com.example.hamsterpos.ui.components.ConfirmDialog
 import com.example.hamsterpos.ui.theme.HamsterPOSTheme
 
