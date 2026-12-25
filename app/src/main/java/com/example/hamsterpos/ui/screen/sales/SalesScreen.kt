@@ -146,6 +146,7 @@ fun SalesScreen(
         QrCodeDialog(
             qrBitmap = qrBitmap,
             amount = totalAmount.value,
+            hasPromptPayId = promptPayId.isNotBlank(),
             onConfirm = {
                 showQrDialog.value = false
                 viewModel.completeSale(PaymentMethod.QR)
@@ -157,7 +158,7 @@ fun SalesScreen(
 
 // --- Sub-Composable: QrCodeDialog ---
 @Composable
-fun QrCodeDialog(qrBitmap: Bitmap?, amount: Long, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+fun QrCodeDialog(qrBitmap: Bitmap?, amount: Long, hasPromptPayId: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
         Card(
             shape = RoundedCornerShape(16.dp),
@@ -181,7 +182,10 @@ fun QrCodeDialog(qrBitmap: Bitmap?, amount: Long, onConfirm: () -> Unit, onDismi
                         modifier = Modifier.size(220.dp).background(Color.LightGray, shape = RoundedCornerShape(8.dp)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("เกิดข้อผิดพลาด\nในการสร้าง QR Code", textAlign = TextAlign.Center)
+                        Text(
+                            if (!hasPromptPayId) "ยังไม่ได้ตั้งเลขพร้อมเพย์\nไปที่ ตั้งค่า > ข้อมูลร้าน" else "เกิดข้อผิดพลาด\nในการสร้าง QR Code",
+                            textAlign = TextAlign.Center
+                        )
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -193,6 +197,7 @@ fun QrCodeDialog(qrBitmap: Bitmap?, amount: Long, onConfirm: () -> Unit, onDismi
                 Spacer(modifier = Modifier.height(24.dp))
                 Button(
                     onClick = onConfirm,
+                    enabled = qrBitmap != null,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2E7D32))
                 ) {
