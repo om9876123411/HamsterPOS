@@ -2,6 +2,7 @@
 package com.example.hamsterpos.ui.screen.sales
 
 import com.example.hamsterpos.data.model.PaymentMethod
+import com.example.hamsterpos.domain.Bill
 import com.example.hamsterpos.domain.Money
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
@@ -80,7 +81,7 @@ fun SalesScreen(
     val billItems by viewModel.billItems.collectAsState()
     val showQrDialog = remember { mutableStateOf(false) }
     var showClearBillDialog by remember { mutableStateOf(false) }
-    val totalAmount = remember(viewModel) { derivedStateOf { billItems.sumOf { it.unitPriceSatang * it.quantity } } }
+    val totalAmount = remember(viewModel) { derivedStateOf { Bill.totalSatang(billItems) } }
 
     val quickSaleProducts by viewModel.allProducts.collectAsState()
     val shopInfo by viewModel.shopInfo.collectAsState()
@@ -95,7 +96,7 @@ fun SalesScreen(
             items = billItems,
             total = totalAmount.value,
             onClearBill = { showClearBillDialog = true },
-            onQuantityChange = { productName, change -> viewModel.updateItemQuantity(productName, change) }
+            onQuantityChange = { productId, change -> viewModel.updateItemQuantity(productId, change) }
         )
         QuickItemsGrid(
             modifier = Modifier.weight(1f), // ลดพื้นที่ของตารางสินค้าลง
@@ -235,7 +236,7 @@ fun BillDisplay(
     items: List<BillItem>,
     total: Long,
     onClearBill: () -> Unit,
-    onQuantityChange: (productName: String, change: Int) -> Unit
+    onQuantityChange: (productId: Int, change: Int) -> Unit
 ) {
 
     Card(
@@ -268,11 +269,11 @@ fun BillDisplay(
                 }
             } else {
                 LazyColumn(modifier = Modifier.fillMaxWidth()) {
-                    items(items, key = { it.id }) { item ->
+                    items(items, key = { it.productId }) { item ->
                         BillListItem(
                             item = item,
-                            onIncrease = { onQuantityChange(item.name, 1) },
-                            onDecrease = { onQuantityChange(item.name, -1) }
+                            onIncrease = { onQuantityChange(item.productId, 1) },
+                            onDecrease = { onQuantityChange(item.productId, -1) }
                         )
                     }
                 }

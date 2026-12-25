@@ -11,6 +11,7 @@ import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.data.model.ShopInfo
 import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.data.model.TransactionItem
+import com.example.hamsterpos.domain.Bill
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,6 @@ import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.random.Random
 
 // [EDITED] เพิ่ม transactionItemDao เข้ามาใน Constructor
 class SalesViewModel(
@@ -46,36 +46,12 @@ class SalesViewModel(
             initialValue = null
         )
 
-    fun updateItemQuantity(productName: String, change: Int) {
-        _billItems.update { currentItems ->
-            val existingItem = currentItems.find { it.name == productName } ?: return@update currentItems
-            val newQuantity = existingItem.quantity + change
-            if (newQuantity > 0) {
-                currentItems.map { item ->
-                    if (item === existingItem) item.copy(quantity = newQuantity) else item
-                }
-            } else {
-                currentItems.filterNot { it === existingItem }
-            }
-        }
+    fun updateItemQuantity(productId: Int, change: Int) {
+        _billItems.update { currentItems -> Bill.changeQuantity(currentItems, productId, change) }
     }
 
     fun addItemToBill(product: Product) {
-        _billItems.update { currentItems ->
-            val existingItem = currentItems.find { it.name == product.name }
-            if (existingItem != null) {
-                currentItems.map { item ->
-                    if (item === existingItem) item.copy(quantity = existingItem.quantity + 1) else item
-                }
-            } else {
-                currentItems + BillItem(
-                    id = Random.nextInt(),
-                    name = product.name,
-                    unitPriceSatang = product.priceSatang,
-                    quantity = 1
-                )
-            }
-        }
+        _billItems.update { currentItems -> Bill.addProduct(currentItems, product) }
     }
 
     fun clearBill() {
@@ -87,7 +63,7 @@ class SalesViewModel(
         val currentItems = _billItems.getAndUpdate { emptyList() }
         if (currentItems.isEmpty()) return
 
-        val totalSatang = currentItems.sumOf { it.unitPriceSatang * it.quantity }
+        val totalSatang = Bill.totalSatang(currentItems)
 
         viewModelScope.launch {
             // 1. สร้าง Transaction หลัก
