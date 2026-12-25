@@ -5,13 +5,10 @@ import com.example.hamsterpos.domain.Money
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -21,9 +18,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.hamsterpos.data.model.Transaction
+import com.example.hamsterpos.ui.LoadState
+import com.example.hamsterpos.ui.components.ErrorStateView
+import com.example.hamsterpos.ui.components.LoadingStateView
 import com.example.hamsterpos.ui.screen.main.MainScreenTab
 import com.example.hamsterpos.ui.theme.HamsterPOSTheme
-import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -36,43 +35,39 @@ fun SummaryScreen(
     // ดึงข้อมูล UiState จาก ViewModel ซึ่งจะอัปเดตอัตโนมัติ
     val uiState by viewModel.summaryUiState.collectAsState()
 
-    // คำนวณกำไรเบื้องต้นจาก UiState
-    val netProfit = uiState.totalSales - uiState.totalExpenses
-
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("สรุปยอดประจำวัน") }
-            )
-        }
+        topBar = { TopAppBar(title = { Text("สรุปยอดประจำวัน") }) }
     ) { paddingValues ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            // ส่วนของการ์ดสรุปยอด
-            item {
-                SummaryCards(
-                    totalSales = uiState.totalSales,
-                    cashSales = uiState.cashSales,
-                    qrSales = uiState.qrSales,
-                    expenses = uiState.totalExpenses,
-                    profit = netProfit
-                )
-            }
-
-            // ส่วนของประวัติการขายล่าสุด
-            item {
-                TransactionHistoryCard(
-                    transactions = uiState.recentTransactions,
-                    // [EDITED] ทำให้เมื่อกดการ์ดนี้ จะนำทางไปที่หน้าประวัติทั้งหมด
-                    onClick = {
-                        navController.navigate(MainScreenTab.TransactionHistory.route)
+        when (val state = uiState) {
+            LoadState.Loading -> LoadingStateView(Modifier.padding(paddingValues))
+            LoadState.Error -> ErrorStateView(Modifier.padding(paddingValues))
+            is LoadState.Ready -> {
+                val data = state.data
+                // คำนวณกำไรเบื้องต้นจาก UiState
+                val netProfit = data.totalSales - data.totalExpenses
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize().padding(paddingValues).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    // ส่วนของการ์ดสรุปยอด
+                    item {
+                        SummaryCards(
+                            totalSales = data.totalSales,
+                            cashSales = data.cashSales,
+                            qrSales = data.qrSales,
+                            expenses = data.totalExpenses,
+                            profit = netProfit
+                        )
                     }
-                )
+                    // ส่วนของประวัติการขายล่าสุด
+                    item {
+                        TransactionHistoryCard(
+                            transactions = data.recentTransactions,
+                            // [EDITED] ทำให้เมื่อกดการ์ดนี้ จะนำทางไปที่หน้าประวัติทั้งหมด
+                            onClick = { navController.navigate(MainScreenTab.TransactionHistory.route) }
+                        )
+                    }
+                }
             }
         }
     }
@@ -120,7 +115,7 @@ private fun TransactionHistoryCard(transactions: List<Transaction>, onClick: () 
             Spacer(modifier = Modifier.height(16.dp))
 
             if (transactions.isEmpty()) {
-                Text("ยังไม่มีการขายสำหรับวันนี้", modifier = Modifier.padding(vertical = 8.dp))
+                Text("วันนี้ยังไม่มีการขาย", modifier = Modifier.padding(vertical = 8.dp))
             } else {
                 transactions.forEach { transaction ->
                     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

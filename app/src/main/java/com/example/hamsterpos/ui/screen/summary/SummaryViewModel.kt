@@ -7,14 +7,17 @@ import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.domain.dayRangeOf
 import com.example.hamsterpos.domain.repository.ExpenseRepository
 import com.example.hamsterpos.domain.repository.SaleRepository
+import com.example.hamsterpos.ui.LoadState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import java.util.TimeZone
 
@@ -41,7 +44,7 @@ class SummaryViewModel(
 
     // StateFlow ที่จะปล่อย SummaryUiState ออกไปให้ UI อัปเดตอัตโนมัติ
     @OptIn(ExperimentalCoroutinesApi::class)
-    val summaryUiState: StateFlow<SummaryUiState> =
+    val summaryUiState: StateFlow<LoadState<SummaryUiState>> =
         currentDayRange.flatMapLatest { range ->
             saleRepository.getTransactionsForDay(range.start, range.end)
                 .combine(expenseRepository.getTotalExpensesForDay(range.start, range.end)) { transactions, totalExpenses ->
@@ -57,9 +60,12 @@ class SummaryViewModel(
                         recentTransactions = transactions.take(3)
                     )
                 }
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = SummaryUiState()
-        )
+        }
+            .map<SummaryUiState, LoadState<SummaryUiState>> { LoadState.Ready(it) }
+            .catch { emit(LoadState.Error) }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = LoadState.Loading
+            )
 }

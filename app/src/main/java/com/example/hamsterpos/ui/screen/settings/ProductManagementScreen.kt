@@ -14,7 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.hamsterpos.data.model.Product
+import com.example.hamsterpos.ui.LoadState
 import com.example.hamsterpos.ui.components.ConfirmDialog
+import com.example.hamsterpos.ui.components.EmptyStateView
+import com.example.hamsterpos.ui.components.ErrorStateView
+import com.example.hamsterpos.ui.components.LoadingStateView
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -22,7 +26,8 @@ fun ProductManagementScreen(
     navController: androidx.navigation.NavController,
     viewModel: ProductManagementViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
-    val products by viewModel.allProducts.collectAsState()
+    val productsState by viewModel.allProducts.collectAsState()
+    val products = (productsState as? LoadState.Ready)?.data.orEmpty()
     var showDialog by rememberSaveable { mutableStateOf(false) }
     var editingProductId by rememberSaveable { mutableStateOf<Int?>(null) }
     val productToEdit = editingProductId?.let { id -> products.find { it.id == id } }
@@ -48,29 +53,34 @@ fun ProductManagementScreen(
             }
         }
     ) { paddingValues ->
-        if (products.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
-                Text("ยังไม่มีสินค้า\nกดปุ่ม + เพื่อเพิ่มสินค้าชิ้นแรก", textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 8.dp)
-            ) {
-                items(products, key = { it.id }) { product ->
-                    ProductListItem(
-                        product = product,
-                        onEdit = {
-                            // [FIXED] Use the correct 'product' variable
-                            editingProductId = product.id
-                            showDialog = true
-                        },
-                        onDelete = {
-                            productToDelete = product
-                        }
-                    )
+        when (val state = productsState) {
+            LoadState.Loading -> LoadingStateView(Modifier.padding(paddingValues))
+            LoadState.Error -> ErrorStateView(Modifier.padding(paddingValues))
+            is LoadState.Ready -> if (state.data.isEmpty()) {
+                EmptyStateView(
+                    message = "ยังไม่มีสินค้า\nกดปุ่ม + เพื่อเพิ่มสินค้าชิ้นแรก",
+                    modifier = Modifier.padding(paddingValues)
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
+                        .padding(horizontal = 8.dp)
+                ) {
+                    items(state.data, key = { it.id }) { product ->
+                        ProductListItem(
+                            product = product,
+                            onEdit = {
+                                // [FIXED] Use the correct 'product' variable
+                                editingProductId = product.id
+                                showDialog = true
+                            },
+                            onDelete = {
+                                productToDelete = product
+                            }
+                        )
+                    }
                 }
             }
         }

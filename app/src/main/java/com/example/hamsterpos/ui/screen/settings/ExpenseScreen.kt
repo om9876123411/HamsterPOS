@@ -15,7 +15,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.hamsterpos.data.model.Expense
+import com.example.hamsterpos.ui.LoadState
 import com.example.hamsterpos.ui.components.ConfirmDialog
+import com.example.hamsterpos.ui.components.EmptyStateView
+import com.example.hamsterpos.ui.components.ErrorStateView
+import com.example.hamsterpos.ui.components.LoadingStateView
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,7 +27,7 @@ fun ExpenseScreen(
     navController: NavController,
     viewModel: ExpenseViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
-    val expenses by viewModel.allExpenses.collectAsState()
+    val expensesState by viewModel.allExpenses.collectAsState()
     var showDialog by rememberSaveable { mutableStateOf(false) }
     var expenseToDelete by remember { mutableStateOf<Expense?>(null) }
 
@@ -44,25 +48,30 @@ fun ExpenseScreen(
             }
         }
     ) { paddingValues ->
-        if (expenses.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
-                Text("ยังไม่มีรายจ่าย\nกดปุ่ม + เพื่อบันทึกรายจ่ายแรก")
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 8.dp)
-            ) {
-                items(expenses, key = { it.id }) { expense ->
-                    ExpenseListItem(
-                        expense = expense,
-                        onDelete = { expenseToDelete = expense },
-                        onClick = {
-                            navController.navigate("expense_detail/${expense.id}")
-                        }
-                    )
+        when (val state = expensesState) {
+            LoadState.Loading -> LoadingStateView(Modifier.padding(paddingValues))
+            LoadState.Error -> ErrorStateView(Modifier.padding(paddingValues))
+            is LoadState.Ready -> if (state.data.isEmpty()) {
+                EmptyStateView(
+                    message = "ยังไม่มีรายจ่าย\nกดปุ่ม + เพื่อบันทึกรายจ่ายแรก",
+                    modifier = Modifier.padding(paddingValues)
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
+                        .padding(horizontal = 8.dp)
+                ) {
+                    items(state.data, key = { it.id }) { expense ->
+                        ExpenseListItem(
+                            expense = expense,
+                            onDelete = { expenseToDelete = expense },
+                            onClick = {
+                                navController.navigate("expense_detail/${expense.id}")
+                            }
+                        )
+                    }
                 }
             }
         }

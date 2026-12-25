@@ -23,6 +23,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.ui.LoadState
+import com.example.hamsterpos.ui.components.EmptyStateView
+import com.example.hamsterpos.ui.components.ErrorStateView
+import com.example.hamsterpos.ui.components.LoadingStateView
 import com.example.hamsterpos.ui.screen.main.MainScreenTab
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -37,7 +41,7 @@ fun TransactionHistoryScreen(
     navController: NavController,
     viewModel: TransactionHistoryViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
-    val transactions by viewModel.allTransactions.collectAsState()
+    val transactionsState by viewModel.allTransactions.collectAsState()
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -95,30 +99,35 @@ fun TransactionHistoryScreen(
             )
         }
     ) { paddingValues ->
-        if (transactions.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
-                Text("ยังไม่มีประวัติการขาย")
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 8.dp)
-            ) {
-                items(transactions, key = { it.id }) { transaction ->
-                    TransactionHistoryItem(
-                        transaction = transaction,
-                        onClick = {
-                            // [CRITICAL FIX] แก้ไขวิธีการสร้าง Route ให้ถูกต้อง
-                            // โดยการแทนที่ placeholder ด้วย ID จริงๆ
-                            val route = MainScreenTab.TransactionDetail.route.replace(
-                                "{transactionId}",
-                                transaction.id.toString()
-                            )
-                            navController.navigate(route)
-                        }
-                    )
+        when (val state = transactionsState) {
+            LoadState.Loading -> LoadingStateView(Modifier.padding(paddingValues))
+            LoadState.Error -> ErrorStateView(Modifier.padding(paddingValues))
+            is LoadState.Ready -> if (state.data.isEmpty()) {
+                EmptyStateView(
+                    message = "ยังไม่มีประวัติการขาย",
+                    modifier = Modifier.padding(paddingValues)
+                )
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
+                        .padding(horizontal = 8.dp)
+                ) {
+                    items(state.data, key = { it.id }) { transaction ->
+                        TransactionHistoryItem(
+                            transaction = transaction,
+                            onClick = {
+                                // [CRITICAL FIX] แก้ไขวิธีการสร้าง Route ให้ถูกต้อง
+                                // โดยการแทนที่ placeholder ด้วย ID จริงๆ
+                                val route = MainScreenTab.TransactionDetail.route.replace(
+                                    "{transactionId}",
+                                    transaction.id.toString()
+                                )
+                                navController.navigate(route)
+                            }
+                        )
+                    }
                 }
             }
         }
