@@ -2,16 +2,15 @@ package com.example.hamsterpos.ui.screen.sales
 
 import com.example.hamsterpos.data.model.PaymentMethod
 import androidx.lifecycle.*
-import com.example.hamsterpos.data.dao.ProductDao
-import com.example.hamsterpos.data.dao.ShopInfoDao
-import com.example.hamsterpos.data.dao.TransactionDao
-import com.example.hamsterpos.data.dao.TransactionItemDao
 import com.example.hamsterpos.data.model.BillItem
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.data.model.ShopInfo
 import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.data.model.TransactionItem
 import com.example.hamsterpos.domain.Bill
+import com.example.hamsterpos.domain.repository.ProductRepository
+import com.example.hamsterpos.domain.repository.SaleRepository
+import com.example.hamsterpos.domain.repository.ShopRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -21,25 +20,23 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// [EDITED] เพิ่ม transactionItemDao เข้ามาใน Constructor
 class SalesViewModel(
-    private val productDao: ProductDao,
-    private val transactionDao: TransactionDao,
-    private val shopInfoDao: ShopInfoDao,
-    private val transactionItemDao: TransactionItemDao // เพิ่ม Dao ใหม่
+    productRepository: ProductRepository,
+    private val saleRepository: SaleRepository,
+    shopRepository: ShopRepository
 ) : ViewModel() {
 
     private val _billItems = MutableStateFlow<List<BillItem>>(emptyList())
     val billItems: StateFlow<List<BillItem>> = _billItems.asStateFlow()
 
-    val allProducts: StateFlow<List<Product>> = productDao.getAllProducts()
+    val allProducts: StateFlow<List<Product>> = productRepository.getAllProducts()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = listOf()
         )
 
-    val shopInfo: StateFlow<ShopInfo?> = shopInfoDao.getShopInfo()
+    val shopInfo: StateFlow<ShopInfo?> = shopRepository.getShopInfo()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
@@ -79,7 +76,7 @@ class SalesViewModel(
             }
 
             // 3. บันทึกทั้งบิลใน transaction เดียว
-            transactionDao.insertSale(newTransaction, transactionItems)
+            saleRepository.insertSale(newTransaction, transactionItems)
         }
     }
 }

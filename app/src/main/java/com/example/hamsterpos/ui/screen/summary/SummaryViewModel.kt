@@ -3,10 +3,10 @@ package com.example.hamsterpos.ui.screen.summary
 import com.example.hamsterpos.data.model.PaymentMethod
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.hamsterpos.data.dao.ExpenseDao
-import com.example.hamsterpos.data.dao.TransactionDao
 import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.domain.dayRangeOf
+import com.example.hamsterpos.domain.repository.ExpenseRepository
+import com.example.hamsterpos.domain.repository.SaleRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,8 +28,8 @@ data class SummaryUiState(
 )
 
 class SummaryViewModel(
-    transactionDao: TransactionDao,
-    expenseDao: ExpenseDao // [NEW] เพิ่ม expenseDao
+    saleRepository: SaleRepository,
+    expenseRepository: ExpenseRepository
 ) : ViewModel() {
 
     private val currentDayRange = flow {
@@ -43,8 +43,8 @@ class SummaryViewModel(
     @OptIn(ExperimentalCoroutinesApi::class)
     val summaryUiState: StateFlow<SummaryUiState> =
         currentDayRange.flatMapLatest { range ->
-            transactionDao.getTransactionsForDay(range.start, range.end)
-                .combine(expenseDao.getTotalExpensesForDay(range.start, range.end)) { transactions, totalExpenses ->
+            saleRepository.getTransactionsForDay(range.start, range.end)
+                .combine(expenseRepository.getTotalExpensesForDay(range.start, range.end)) { transactions, totalExpenses ->
                     val total = transactions.sumOf { it.totalSatang }
                     val cash = transactions.filter { it.paymentMethod == PaymentMethod.CASH }.sumOf { it.totalSatang }
                     val qr = transactions.filter { it.paymentMethod == PaymentMethod.QR }.sumOf { it.totalSatang }

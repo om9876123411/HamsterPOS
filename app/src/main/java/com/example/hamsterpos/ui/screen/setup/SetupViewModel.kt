@@ -3,11 +3,11 @@ package com.example.hamsterpos.ui.screen.setup
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.example.hamsterpos.data.dao.ShopInfoDao
 import com.example.hamsterpos.data.model.ShopInfo
+import com.example.hamsterpos.domain.repository.ShopRepository
 import kotlinx.coroutines.launch
 
-class SetupViewModel(private val shopInfoDao: ShopInfoDao) : ViewModel() {
+class SetupViewModel(private val shopRepository: ShopRepository) : ViewModel() {
 
     private var isSaving = false
 
@@ -18,7 +18,7 @@ class SetupViewModel(private val shopInfoDao: ShopInfoDao) : ViewModel() {
         // ทำงานใน background thread เพื่อไม่ให้กระทบกับ UI
         viewModelScope.launch {
             val shopInfo = ShopInfo(shopName = shopName, promptPayId = promptPayId)
-            shopInfoDao.insertOrUpdate(shopInfo)
+            shopRepository.insertOrUpdate(shopInfo)
             onSaved()
         }
     }

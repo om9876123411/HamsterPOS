@@ -23,43 +23,42 @@ object AppViewModelProvider {
     val Factory = viewModelFactory {
         // Initializer สำหรับ MainActivityViewModel (ที่เคยขาดไป)
         initializer {
-            MainActivityViewModel(hamsterPOSApplication().database.shopInfoDao())
+            MainActivityViewModel(hamsterPOSApplication().shopRepository)
         }
 
         // Initializer สำหรับ SetupViewModel
         initializer {
             SetupViewModel(
-                hamsterPOSApplication().database.shopInfoDao()
+                hamsterPOSApplication().shopRepository
             )
         }
 
         // Initializer สำหรับ SalesViewModel
         initializer {
             SalesViewModel(
-                hamsterPOSApplication().database.productDao(),
-                hamsterPOSApplication().database.transactionDao(),
-                hamsterPOSApplication().database.shopInfoDao(),
-                hamsterPOSApplication().database.transactionItemDao()
+                hamsterPOSApplication().productRepository,
+                hamsterPOSApplication().saleRepository,
+                hamsterPOSApplication().shopRepository
             )
         }
 
         // Initializer สำหรับ ProductManagementViewModel
         initializer {
-            ProductManagementViewModel(hamsterPOSApplication().database.productDao())
+            ProductManagementViewModel(hamsterPOSApplication().productRepository)
         }
 
         // [NEW] Initializer สำหรับ TransactionHistoryViewModel
         initializer {
             TransactionHistoryViewModel(
-                hamsterPOSApplication().database.transactionDao(),
-                hamsterPOSApplication().database.transactionItemDao()
+                hamsterPOSApplication().saleRepository
             )
         }
 
         // [NEW] Initializer สำหรับ SummaryViewModel
         initializer {
-            SummaryViewModel(hamsterPOSApplication().database.transactionDao(),
-                hamsterPOSApplication().database.expenseDao() // เพิ่ม
+            SummaryViewModel(
+                hamsterPOSApplication().saleRepository,
+                hamsterPOSApplication().expenseRepository
             )
         }
 
@@ -67,26 +66,26 @@ object AppViewModelProvider {
         initializer {
             TransactionDetailViewModel(
                 this.createSavedStateHandle(),
-                hamsterPOSApplication().database.transactionItemDao()
+                hamsterPOSApplication().saleRepository
             )
         }
 
         // [NEW] Initializer สำหรับ ExpenseViewModel
         initializer {
-            ExpenseViewModel(hamsterPOSApplication().database.expenseDao())
+            ExpenseViewModel(hamsterPOSApplication().expenseRepository)
         }
 
         // [NEW] Initializer สำหรับ ExpenseDetailViewModel
         initializer {
             ExpenseDetailViewModel(
                 this.createSavedStateHandle(),
-                hamsterPOSApplication().database.expenseDao()
+                hamsterPOSApplication().expenseRepository
             )
         }
 
         // [NEW] Initializer สำหรับ ShopSettingsViewModel
         initializer {
-            ShopSettingsViewModel(hamsterPOSApplication().database.shopInfoDao())
+            ShopSettingsViewModel(hamsterPOSApplication().shopRepository)
         }
     }
 }
