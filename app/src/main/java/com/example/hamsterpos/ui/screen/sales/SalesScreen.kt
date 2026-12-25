@@ -50,7 +50,6 @@ import com.google.zxing.qrcode.QRCodeWriter
 import kotlinx.coroutines.delay
 import java.text.NumberFormat
 import java.util.*
-import kotlin.random.Random
 
 // --- ฟังก์ชันสำหรับสร้าง QR Code ---
 fun generateQrBitmap(content: String): Bitmap? {
@@ -77,40 +76,13 @@ fun generateQrBitmap(content: String): Bitmap? {
 fun SalesScreen(
     viewModel: SalesViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
-    val billItems = remember { mutableStateListOf<BillItem>() }
+    val billItems by viewModel.billItems.collectAsState()
     val showQrDialog = remember { mutableStateOf(false) }
-    val totalAmount = remember { derivedStateOf { billItems.sumOf { it.unitPriceSatang * it.quantity } } }
+    val totalAmount = remember(viewModel) { derivedStateOf { billItems.sumOf { it.unitPriceSatang * it.quantity } } }
 
     val quickSaleProducts by viewModel.allProducts.collectAsState()
     val shopInfo by viewModel.shopInfo.collectAsState()
     val promptPayId = shopInfo?.promptPayId ?: ""
-
-    fun updateItemQuantity(productName: String, change: Int) {
-        val existingItem = billItems.find { it.name == productName }
-        if (existingItem != null) {
-            val newQuantity = existingItem.quantity + change
-            if (newQuantity > 0) {
-                val index = billItems.indexOf(existingItem)
-                billItems[index] = existingItem.copy(quantity = newQuantity)
-            } else {
-                billItems.remove(existingItem)
-            }
-        }
-    }
-
-    fun addItemToBill(product: Product) {
-        val existingItem = billItems.find { it.name == product.name }
-        if (existingItem != null) {
-            updateItemQuantity(product.name, 1)
-        } else {
-            billItems.add(BillItem(id = Random.nextInt(), name = product.name, unitPriceSatang = product.priceSatang, quantity = 1))
-        }
-    }
-
-    fun completeSale(paymentMethod: PaymentMethod) {
-        viewModel.completeSale(billItems.toList(), paymentMethod)
-        billItems.clear()
-    }
 
     Column(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
@@ -120,16 +92,16 @@ fun SalesScreen(
             modifier = Modifier.weight(1.4f), // เพิ่มพื้นที่ให้ส่วนแสดงบิล
             items = billItems,
             total = totalAmount.value,
-            onClearBill = { billItems.clear() },
-            onQuantityChange = { productName, change -> updateItemQuantity(productName, change) }
+            onClearBill = { viewModel.clearBill() },
+            onQuantityChange = { productName, change -> viewModel.updateItemQuantity(productName, change) }
         )
         QuickItemsGrid(
             modifier = Modifier.weight(1f), // ลดพื้นที่ของตารางสินค้าลง
             products = quickSaleProducts,
-            onProductClick = { product -> addItemToBill(product) }
+            onProductClick = { product -> viewModel.addItemToBill(product) }
         )
         ActionButtons(
-            onCashClick = { if (billItems.isNotEmpty()) completeSale(PaymentMethod.CASH) },
+            onCashClick = { if (billItems.isNotEmpty()) viewModel.completeSale(PaymentMethod.CASH) },
             onQrClick = { if (billItems.isNotEmpty()) showQrDialog.value = true }
         )
     }
@@ -176,7 +148,7 @@ fun SalesScreen(
             amount = totalAmount.value,
             onConfirm = {
                 showQrDialog.value = false
-                completeSale(PaymentMethod.QR)
+                viewModel.completeSale(PaymentMethod.QR)
             },
             onDismiss = { showQrDialog.value = false }
         )
