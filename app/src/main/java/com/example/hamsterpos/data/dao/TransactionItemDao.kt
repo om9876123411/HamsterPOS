@@ -13,4 +13,7 @@ interface TransactionItemDao {
 
     @Query("SELECT * FROM transaction_items WHERE transactionId = :transactionId")
     fun getItemsForTransaction(transactionId: Long): Flow<List<TransactionItem>>
+
+    @Query("SELECT * FROM transaction_items")
+    suspend fun getAllItems(): List<TransactionItem>
 }

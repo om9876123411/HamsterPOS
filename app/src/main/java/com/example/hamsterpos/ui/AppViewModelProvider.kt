@@ -50,7 +50,10 @@ object AppViewModelProvider {
 
         // [NEW] Initializer สำหรับ TransactionHistoryViewModel
         initializer {
-            TransactionHistoryViewModel(hamsterPOSApplication().database.transactionDao())
+            TransactionHistoryViewModel(
+                hamsterPOSApplication().database.transactionDao(),
+                hamsterPOSApplication().database.transactionItemDao()
+            )
         }
 
         // [NEW] Initializer สำหรับ SummaryViewModel

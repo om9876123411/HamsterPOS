@@ -4,6 +4,7 @@ package com.example.hamsterpos.ui.screen.summary
 import com.example.hamsterpos.domain.Money
 import android.app.Activity
 import android.content.Intent
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -28,8 +29,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.hamsterpos.data.model.Transaction
 import com.example.hamsterpos.ui.screen.main.MainScreenTab
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import java.io.OutputStream
+import kotlinx.coroutines.withContext
+import java.io.IOException
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
@@ -52,11 +55,20 @@ fun TransactionHistoryScreen(
                     coroutineScope.launch {
                         try {
                             val content = viewModel.generateCsvContent()
-                            val outputStream: OutputStream? = context.contentResolver.openOutputStream(uri)
-                            outputStream?.write(content.toByteArray())
-                            outputStream?.close()
+                            withContext(Dispatchers.IO) {
+                                val outputStream = context.contentResolver.openOutputStream(uri)
+                                    ?: throw IOException("ไม่สามารถเปิดไฟล์เพื่อบันทึกได้")
+                                outputStream.use { stream ->
+                                    stream.write(content.toByteArray(Charsets.UTF_8))
+                                }
+                            }
+                            Toast.makeText(context, "ส่งออกไฟล์ CSV สำเร็จ", Toast.LENGTH_SHORT).show()
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            Toast.makeText(
+                                context,
+                                "ส่งออกไฟล์ CSV ไม่สำเร็จ: ${e.message ?: "เกิดข้อผิดพลาด"}",
+                                Toast.LENGTH_LONG
+                            ).show()
                         }
                     }
                 }
