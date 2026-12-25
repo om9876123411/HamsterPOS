@@ -4,6 +4,7 @@ package com.example.hamsterpos.ui.screen.setup
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -22,8 +23,8 @@ fun SetupScreen(
     onNavigateToMain: () -> Unit,
     viewModel: SetupViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
-    var shopName by remember { mutableStateOf("") }
-    var promptPayInfo by remember { mutableStateOf("") }
+    var shopName by rememberSaveable { mutableStateOf("") }
+    var promptPayInfo by rememberSaveable { mutableStateOf("") }
     val normalizedPromptPay = PromptPayId.normalize(promptPayInfo)
     val isPromptPayError = promptPayInfo.isNotEmpty() && normalizedPromptPay == null
 

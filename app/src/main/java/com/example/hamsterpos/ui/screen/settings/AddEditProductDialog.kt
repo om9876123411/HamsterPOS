@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -16,9 +17,9 @@ fun AddEditProductDialog(
     onDismiss: () -> Unit,
     onConfirm: (String, Long) -> Unit
 ) {
-    var name by remember { mutableStateOf(product?.name ?: "") }
-    var price by remember { mutableStateOf(product?.priceSatang?.let { Money.plain(it) } ?: "") }
-    var isError by remember { mutableStateOf(false) }
+    var name by rememberSaveable { mutableStateOf(product?.name ?: "") }
+    var price by rememberSaveable { mutableStateOf(product?.priceSatang?.let { Money.plain(it) } ?: "") }
+    var isError by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

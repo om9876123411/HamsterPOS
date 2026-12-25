@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -22,14 +23,16 @@ fun ExpenseDetailScreen(
 ) {
     val expense by viewModel.uiState.collectAsState()
 
-    var description by remember { mutableStateOf("") }
-    var amount by remember { mutableStateOf("") }
+    var description by rememberSaveable { mutableStateOf("") }
+    var amount by rememberSaveable { mutableStateOf("") }
+    var initialized by rememberSaveable { mutableStateOf(false) }
 
     // เมื่อข้อมูล expense โหลดเสร็จครั้งแรก ให้ตั้งค่าใน TextField
     LaunchedEffect(expense) {
-        if (expense.description.isNotEmpty()) {
+        if (!initialized && expense.description.isNotEmpty()) {
             description = expense.description
             amount = Money.plain(expense.amountSatang)
+            initialized = true
         }
     }
 

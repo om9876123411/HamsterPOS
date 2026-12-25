@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -22,8 +23,9 @@ fun ProductManagementScreen(
     viewModel: ProductManagementViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val products by viewModel.allProducts.collectAsState()
-    var showDialog by remember { mutableStateOf(false) }
-    var productToEdit by remember { mutableStateOf<Product?>(null) }
+    var showDialog by rememberSaveable { mutableStateOf(false) }
+    var editingProductId by rememberSaveable { mutableStateOf<Int?>(null) }
+    val productToEdit = editingProductId?.let { id -> products.find { it.id == id } }
     var productToDelete by remember { mutableStateOf<Product?>(null) }
 
     Scaffold(
@@ -39,7 +41,7 @@ fun ProductManagementScreen(
         },
         floatingActionButton = {
             FloatingActionButton(onClick = {
-                productToEdit = null // Ensure we're adding a new product
+                editingProductId = null // Ensure we're adding a new product
                 showDialog = true
             }) {
                 Icon(Icons.Filled.Add, "Add Product")
@@ -62,7 +64,7 @@ fun ProductManagementScreen(
                         product = product,
                         onEdit = {
                             // [FIXED] Use the correct 'product' variable
-                            productToEdit = product
+                            editingProductId = product.id
                             showDialog = true
                         },
                         onDelete = {
@@ -74,17 +76,21 @@ fun ProductManagementScreen(
         }
     }
 
-    if (showDialog) {
+    if (showDialog && (editingProductId == null || productToEdit != null)) {
         AddEditProductDialog(
             product = productToEdit,
-            onDismiss = { showDialog = false },
+            onDismiss = {
+                showDialog = false
+                editingProductId = null
+            },
             onConfirm = { name, price ->
                 if (productToEdit == null) {
                     viewModel.addProduct(name, price)
                 } else {
-                    viewModel.updateProduct(productToEdit!!.copy(name = name, priceSatang = price))
+                    viewModel.updateProduct(productToEdit.copy(name = name, priceSatang = price))
                 }
                 showDialog = false
+                editingProductId = null
             }
         )
     }

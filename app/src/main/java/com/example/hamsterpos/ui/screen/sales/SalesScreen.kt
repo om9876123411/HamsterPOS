@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -22,8 +23,8 @@ fun SalesScreen(
     viewModel: SalesViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val billItems by viewModel.billItems.collectAsState()
-    val showQrDialog = remember { mutableStateOf(false) }
-    var showClearBillDialog by remember { mutableStateOf(false) }
+    val showQrDialog = rememberSaveable { mutableStateOf(false) }
+    var showClearBillDialog by rememberSaveable { mutableStateOf(false) }
     val totalAmount = remember(viewModel) { derivedStateOf { Bill.totalSatang(billItems) } }
 
     val quickSaleProducts by viewModel.allProducts.collectAsState()

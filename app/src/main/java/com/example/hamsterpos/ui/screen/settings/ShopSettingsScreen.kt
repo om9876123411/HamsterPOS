@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -21,17 +22,21 @@ fun ShopSettingsScreen(
     val currentShopInfo by viewModel.shopInfo.collectAsState()
 
     // State สำหรับเก็บค่าใน TextField
-    var shopName by remember { mutableStateOf("") }
-    var promptPayId by remember { mutableStateOf("") }
-    var showError by remember { mutableStateOf(false) }
+    var shopName by rememberSaveable { mutableStateOf("") }
+    var promptPayId by rememberSaveable { mutableStateOf("") }
+    var showError by rememberSaveable { mutableStateOf(false) }
+    var initialized by rememberSaveable { mutableStateOf(false) }
     val normalizedPromptPay = PromptPayId.normalize(promptPayId)
     val isPromptPayError = (promptPayId.isNotEmpty() || showError) && normalizedPromptPay == null
 
     // เมื่อข้อมูลร้านค้าจากฐานข้อมูลโหลดเสร็จครั้งแรก ให้ตั้งค่าใน TextField
     LaunchedEffect(currentShopInfo) {
-        currentShopInfo?.let {
-            shopName = it.shopName
-            promptPayId = it.promptPayId
+        if (!initialized) {
+            currentShopInfo?.let {
+                shopName = it.shopName
+                promptPayId = it.promptPayId
+                initialized = true
+            }
         }
     }
 
