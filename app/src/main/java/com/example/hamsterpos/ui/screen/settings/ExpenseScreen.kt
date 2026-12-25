@@ -1,28 +1,20 @@
 package com.example.hamsterpos.ui.screen.settings
 
-import com.example.hamsterpos.domain.Money
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.hamsterpos.data.model.Expense
 import com.example.hamsterpos.ui.components.ConfirmDialog
-import java.text.NumberFormat
-import java.text.SimpleDateFormat
-import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,60 +89,4 @@ fun ExpenseScreen(
             onDismiss = { expenseToDelete = null }
         )
     }
-}
-
-@Composable
-fun ExpenseListItem(expense: Expense, onDelete: () -> Unit, onClick: () -> Unit) {
-    val dateFormat = remember { SimpleDateFormat("dd/MM/yy HH:mm", Locale.getDefault()) }
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).clickable(onClick = onClick)) {
-        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(expense.description, style = MaterialTheme.typography.titleMedium)
-                Text(dateFormat.format(Date(expense.createdAt)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Text(Money.baht(expense.amountSatang), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, "Delete", tint = MaterialTheme.colorScheme.error)
-            }
-        }
-    }
-}
-
-@Composable
-fun AddExpenseDialog(onDismiss: () -> Unit, onConfirm: (String, Long) -> Unit) {
-    var description by remember { mutableStateOf("") }
-    var amount by remember { mutableStateOf("") }
-    var isError by remember { mutableStateOf(false) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("บันทึกรายจ่ายใหม่") },
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = description,
-                    onValueChange = { description = it },
-                    label = { Text("คำอธิบาย (เช่น ค่าวัตถุดิบ)") },
-                    isError = description.isBlank() && isError
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = amount,
-                    onValueChange = { amount = it },
-                    label = { Text("จำนวนเงิน") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    isError = amount.isBlank() && isError
-                )
-            }
-        },
-        confirmButton = {
-            Button(onClick = {
-                val amountSatang = Money.parse(amount)
-                if (description.isNotBlank() && amountSatang != null) {
-                    onConfirm(description, amountSatang)
-                } else { isError = true }
-            }) { Text("บันทึก") }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("ยกเลิก") } }
-    )
 }

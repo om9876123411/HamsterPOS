@@ -1,26 +1,19 @@
 package com.example.hamsterpos.ui.screen.settings
 
-import com.example.hamsterpos.domain.Money
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.ui.components.ConfirmDialog
-import java.text.NumberFormat
-import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -108,85 +101,4 @@ fun ProductManagementScreen(
             onDismiss = { productToDelete = null }
         )
     }
-}
-
-@Composable
-fun ProductListItem(product: Product, onEdit: () -> Unit, onDelete: () -> Unit) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        elevation = CardDefaults.cardElevation(2.dp)
-    ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(product.name, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "${Money.baht(product.priceSatang)}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-            IconButton(onClick = onEdit) {
-                Icon(Icons.Default.Edit, "Edit")
-            }
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, "Delete", tint = MaterialTheme.colorScheme.error)
-            }
-        }
-    }
-}
-
-@Composable
-fun AddEditProductDialog(
-    product: Product?,
-    onDismiss: () -> Unit,
-    onConfirm: (String, Long) -> Unit
-) {
-    var name by remember { mutableStateOf(product?.name ?: "") }
-    var price by remember { mutableStateOf(product?.priceSatang?.let { Money.plain(it) } ?: "") }
-    var isError by remember { mutableStateOf(false) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (product == null) "เพิ่มสินค้าใหม่" else "แก้ไขสินค้า") },
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("ชื่อสินค้า") },
-                    isError = name.isBlank() && isError
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = price,
-                    onValueChange = { price = it },
-                    label = { Text("ราคา") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    isError = price.isBlank() && isError
-                )
-            }
-        },
-        confirmButton = {
-            Button(onClick = {
-                val priceSatang = Money.parse(price)
-                if (name.isNotBlank() && priceSatang != null) {
-                    onConfirm(name, priceSatang)
-                } else {
-                    isError = true
-                }
-            }) {
-                Text("บันทึก")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("ยกเลิก")
-            }
-        }
-    )
 }
