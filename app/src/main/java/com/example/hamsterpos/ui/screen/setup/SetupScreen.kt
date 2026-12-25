@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.domain.PromptPayId
 import com.example.hamsterpos.ui.theme.HamsterPOSTheme
 import com.example.hamsterpos.ui.theme.LocalAppDimens
 
@@ -23,6 +24,8 @@ fun SetupScreen(
 ) {
     var shopName by remember { mutableStateOf("") }
     var promptPayInfo by remember { mutableStateOf("") }
+    val normalizedPromptPay = PromptPayId.normalize(promptPayInfo)
+    val isPromptPayError = promptPayInfo.isNotEmpty() && normalizedPromptPay == null
 
     Column(
         modifier = Modifier
@@ -59,6 +62,12 @@ fun SetupScreen(
             value = promptPayInfo,
             onValueChange = { promptPayInfo = it },
             label = { Text("ข้อมูล PromptPay (เบอร์มือถือ/เลขบัตร)") },
+            isError = isPromptPayError,
+            supportingText = if (isPromptPayError) {
+                { Text("ใส่เบอร์มือถือ 10 หลัก หรือเลขบัตร 13 หลัก") }
+            } else {
+                null
+            },
             modifier = Modifier.fillMaxWidth()
         )
         Text(
@@ -70,13 +79,13 @@ fun SetupScreen(
         Spacer(modifier = Modifier.height(48.dp))
         Button(
             onClick = {
-                if (promptPayInfo.isNotBlank()) {
-                    viewModel.saveShopInfo(shopName, promptPayInfo)
+                normalizedPromptPay?.let { validPromptPay ->
+                    viewModel.saveShopInfo(shopName, validPromptPay)
                     onNavigateToMain()
                 }
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
-            enabled = promptPayInfo.isNotBlank()
+            enabled = normalizedPromptPay != null
         ) {
             Text("บันทึกและเริ่มต้นใช้งาน", fontSize = 18.sp)
         }

@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.example.hamsterpos.domain.PromptPayId
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -22,6 +23,9 @@ fun ShopSettingsScreen(
     // State สำหรับเก็บค่าใน TextField
     var shopName by remember { mutableStateOf("") }
     var promptPayId by remember { mutableStateOf("") }
+    var showError by remember { mutableStateOf(false) }
+    val normalizedPromptPay = PromptPayId.normalize(promptPayId)
+    val isPromptPayError = (promptPayId.isNotEmpty() || showError) && normalizedPromptPay == null
 
     // เมื่อข้อมูลร้านค้าจากฐานข้อมูลโหลดเสร็จครั้งแรก ให้ตั้งค่าใน TextField
     LaunchedEffect(currentShopInfo) {
@@ -44,9 +48,11 @@ fun ShopSettingsScreen(
         },
         floatingActionButton = {
             FloatingActionButton(onClick = {
-                if (promptPayId.isNotBlank()) {
-                    viewModel.updateShopInfo(shopName, promptPayId)
+                if (normalizedPromptPay != null) {
+                    viewModel.updateShopInfo(shopName, normalizedPromptPay)
                     navController.navigateUp() // บันทึกแล้วกลับไปหน้าก่อนหน้า
+                } else {
+                    showError = true
                 }
             }) {
                 Icon(Icons.Filled.Check, "Save Settings")
@@ -70,6 +76,12 @@ fun ShopSettingsScreen(
                 value = promptPayId,
                 onValueChange = { promptPayId = it },
                 label = { Text("ข้อมูล PromptPay (เบอร์มือถือ/เลขบัตร)") },
+                isError = isPromptPayError,
+                supportingText = if (isPromptPayError) {
+                    { Text("ใส่เบอร์มือถือ 10 หลัก หรือเลขบัตร 13 หลัก") }
+                } else {
+                    null
+                },
                 modifier = Modifier.fillMaxWidth()
             )
         }
