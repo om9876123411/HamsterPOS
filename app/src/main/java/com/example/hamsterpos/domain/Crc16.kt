@@ -1,5 +1,5 @@
-// Path: app/src/main/java/com/example/hamsterpos/utils/Crc16.kt
-package com.example.hamsterpos.utils
+// Path: app/src/main/java/com/example/hamsterpos/domain/Crc16.kt
+package com.example.hamsterpos.domain
 
 // ตารางค่า CRC สำเร็จรูปสำหรับ CRC-CCITT (0x1021) ที่ถูกต้อง
 private val crcTable = intArrayOf(

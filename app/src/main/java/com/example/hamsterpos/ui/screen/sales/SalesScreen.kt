@@ -45,8 +45,8 @@ import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.services.PaymentNotificationListener
 import com.example.hamsterpos.ui.components.ConfirmDialog
 import com.example.hamsterpos.ui.theme.HamsterPOSTheme
+import com.example.hamsterpos.domain.PromptPayQr
 import com.example.hamsterpos.ui.theme.LocalAppDimens
-import com.example.hamsterpos.utils.crc16
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 import kotlinx.coroutines.delay
@@ -125,25 +125,7 @@ fun SalesScreen(
 
     if (showQrDialog.value) {
         val payload = remember(promptPayId, totalAmount.value) {
-            if (promptPayId.isBlank()) return@remember ""
-            fun f(id: String, value: String): String { return id + String.format("%02d", value.length) + value }
-            val target = promptPayId.filter { it.isDigit() }
-            val targetType = when (target.length) {
-                13 -> "02"
-                10 -> "01"
-                else -> "03"
-            }
-            val formattedTarget = if (targetType == "01") { ("0000000000000" + "66" + target.substring(1)).takeLast(13) } else { target }
-            val data = mutableListOf<String>()
-            data.add(f("00", "01"))
-            data.add(f("01", "12"))
-            data.add(f("29", f("00", "A000000677010111") + f(targetType, formattedTarget)))
-            data.add(f("58", "TH"))
-            data.add(f("53", "764"))
-            data.add(f("54", Money.plain(totalAmount.value)))
-            val dataToCrc = data.joinToString("") + "6304"
-            val crc = crc16(dataToCrc)
-            dataToCrc + String.format(Locale.US, "%04X", crc).uppercase()
+            PromptPayQr.payload(promptPayId, totalAmount.value)
         }
         val qrBitmap = remember(payload) { if (payload.isNotBlank()) generateQrBitmap(payload) else null }
         QrCodeDialog(
