@@ -6,6 +6,7 @@ import com.example.hamsterpos.domain.Bill
 import com.example.hamsterpos.domain.Money
 import android.graphics.Bitmap
 import android.graphics.Color as AndroidColor
+import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -33,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -86,6 +88,13 @@ fun SalesScreen(
     val quickSaleProducts by viewModel.allProducts.collectAsState()
     val shopInfo by viewModel.shopInfo.collectAsState()
     val promptPayId = shopInfo?.promptPayId ?: ""
+    val context = LocalContext.current
+
+    LaunchedEffect(viewModel) {
+        viewModel.saleError.collect { message ->
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        }
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)

@@ -5,29 +5,38 @@ import androidx.lifecycle.*
 import com.example.hamsterpos.data.model.BillItem
 import com.example.hamsterpos.data.model.Product
 import com.example.hamsterpos.data.model.ShopInfo
-import com.example.hamsterpos.data.model.Transaction
-import com.example.hamsterpos.data.model.TransactionItem
 import com.example.hamsterpos.domain.Bill
 import com.example.hamsterpos.domain.repository.ProductRepository
 import com.example.hamsterpos.domain.repository.SaleRepository
 import com.example.hamsterpos.domain.repository.ShopRepository
+import com.example.hamsterpos.domain.sale.CompleteSaleWorkflow
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class SalesViewModel(
     productRepository: ProductRepository,
-    private val saleRepository: SaleRepository,
+    saleRepository: SaleRepository,
     shopRepository: ShopRepository
 ) : ViewModel() {
 
+    private val completeSaleWorkflow = CompleteSaleWorkflow(saleRepository)
+
     private val _billItems = MutableStateFlow<List<BillItem>>(emptyList())
     val billItems: StateFlow<List<BillItem>> = _billItems.asStateFlow()
+
+    private val _isSaving = MutableStateFlow(false)
+
+    private val _saleError = Channel<String>(Channel.BUFFERED)
+    val saleError: Flow<String> = _saleError.receiveAsFlow()
 
     val allProducts: StateFlow<List<Product>> = productRepository.getAllProducts()
         .stateIn(
@@ -44,39 +53,40 @@ class SalesViewModel(
         )
 
     fun updateItemQuantity(productId: Int, change: Int) {
+        if (_isSaving.value) return
         _billItems.update { currentItems -> Bill.changeQuantity(currentItems, productId, change) }
     }
 
     fun addItemToBill(product: Product) {
+        if (_isSaving.value) return
         _billItems.update { currentItems -> Bill.addProduct(currentItems, product) }
     }
 
     fun clearBill() {
+        if (_isSaving.value) return
         _billItems.value = emptyList()
     }
 
-    // [EDITED] อ่านรายการสินค้าจาก ViewModel เอง บันทึก TransactionItem แล้วล้างบิลทันที
     fun completeSale(paymentMethod: PaymentMethod) {
-        val currentItems = _billItems.getAndUpdate { emptyList() }
-        if (currentItems.isEmpty()) return
-
-        val totalSatang = Bill.totalSatang(currentItems)
+        if (!_isSaving.compareAndSet(expect = false, update = true)) return
+        val currentItems = _billItems.value
+        if (currentItems.isEmpty()) {
+            _isSaving.value = false
+            return
+        }
 
         viewModelScope.launch {
-            // 1. สร้าง Transaction หลัก
-            val newTransaction = Transaction(totalSatang = totalSatang, paymentMethod = paymentMethod)
-            // 2. แปลง BillItem เป็น TransactionItem
-            val transactionItems = currentItems.map { billItem ->
-                TransactionItem(
-                    transactionId = 0, // insertSale ใส่เลขจริงให้
-                    productName = billItem.name,
-                    unitPriceSatang = billItem.unitPriceSatang,
-                    quantity = billItem.quantity
-                )
+            try {
+                if (completeSaleWorkflow.run(currentItems, paymentMethod)) {
+                    _billItems.value = emptyList()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _saleError.trySend("บันทึกการขายไม่สำเร็จ")
+            } finally {
+                _isSaving.value = false
             }
-
-            // 3. บันทึกทั้งบิลใน transaction เดียว
-            saleRepository.insertSale(newTransaction, transactionItems)
         }
     }
 }
