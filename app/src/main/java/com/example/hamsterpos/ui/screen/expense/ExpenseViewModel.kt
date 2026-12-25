@@ -1,4 +1,4 @@
-package com.example.hamsterpos.ui.screen.settings
+package com.example.hamsterpos.ui.screen.expense
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

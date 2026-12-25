@@ -1,4 +1,4 @@
-package com.example.hamsterpos.ui.screen.settings
+package com.example.hamsterpos.ui.screen.expense
 
 import com.example.hamsterpos.domain.Money
 import androidx.compose.foundation.layout.*

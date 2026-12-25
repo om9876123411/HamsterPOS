@@ -1,5 +1,9 @@
 package com.example.hamsterpos.ui
 
+import com.example.hamsterpos.ui.screen.expense.ExpenseDetailViewModel
+import com.example.hamsterpos.ui.screen.expense.ExpenseViewModel
+import com.example.hamsterpos.ui.screen.product.ProductManagementViewModel
+import com.example.hamsterpos.ui.screen.shop.ShopSettingsViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
@@ -8,10 +12,6 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.hamsterpos.HamsterPOSApplication
 import com.example.hamsterpos.MainActivityViewModel
 import com.example.hamsterpos.ui.screen.sales.SalesViewModel
-import com.example.hamsterpos.ui.screen.settings.ExpenseDetailViewModel
-import com.example.hamsterpos.ui.screen.settings.ExpenseViewModel
-import com.example.hamsterpos.ui.screen.settings.ProductManagementViewModel
-import com.example.hamsterpos.ui.screen.settings.ShopSettingsViewModel
 import com.example.hamsterpos.ui.screen.setup.SetupViewModel
 import com.example.hamsterpos.ui.screen.summary.SummaryViewModel
 import com.example.hamsterpos.ui.screen.summary.TransactionHistoryViewModel

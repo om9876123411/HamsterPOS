@@ -2,6 +2,12 @@
 // Path: app/src/main/java/com/example/hamsterpos/ui/screen/main/MainScreen.kt
 package com.example.hamsterpos.ui.screen.main
 
+import com.example.hamsterpos.ui.screen.expense.ExpenseDetailScreen
+import com.example.hamsterpos.ui.screen.expense.ExpenseScreen
+import com.example.hamsterpos.ui.screen.product.ProductManagementScreen
+import com.example.hamsterpos.ui.screen.settings.AboutScreen
+import com.example.hamsterpos.ui.screen.settings.SettingsScreen
+import com.example.hamsterpos.ui.screen.shop.ShopSettingsScreen
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AlignVerticalBottom
@@ -32,12 +38,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.hamsterpos.ui.screen.sales.SalesScreen
-import com.example.hamsterpos.ui.screen.settings.AboutScreen
-import com.example.hamsterpos.ui.screen.settings.ExpenseDetailScreen
-import com.example.hamsterpos.ui.screen.settings.ExpenseScreen
-import com.example.hamsterpos.ui.screen.settings.ProductManagementScreen
-import com.example.hamsterpos.ui.screen.settings.SettingsScreen
-import com.example.hamsterpos.ui.screen.settings.ShopSettingsScreen
 import com.example.hamsterpos.ui.screen.summary.SummaryScreen
 import com.example.hamsterpos.ui.screen.summary.TransactionDetailScreen
 import com.example.hamsterpos.ui.screen.summary.TransactionHistoryScreen
