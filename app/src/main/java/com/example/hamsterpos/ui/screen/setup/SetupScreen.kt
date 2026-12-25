@@ -80,8 +80,7 @@ fun SetupScreen(
         Button(
             onClick = {
                 normalizedPromptPay?.let { validPromptPay ->
-                    viewModel.saveShopInfo(shopName, validPromptPay)
-                    onNavigateToMain()
+                    viewModel.saveShopInfo(shopName, validPromptPay, onNavigateToMain)
                 }
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),

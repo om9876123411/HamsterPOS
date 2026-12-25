@@ -9,11 +9,17 @@ import kotlinx.coroutines.launch
 
 class SetupViewModel(private val shopInfoDao: ShopInfoDao) : ViewModel() {
 
-    fun saveShopInfo(shopName: String, promptPayId: String) {
+    private var isSaving = false
+
+    // เรียก onSaved หลังบันทึกเสร็จแล้วเท่านั้น
+    fun saveShopInfo(shopName: String, promptPayId: String, onSaved: () -> Unit) {
+        if (isSaving) return
+        isSaving = true
         // ทำงานใน background thread เพื่อไม่ให้กระทบกับ UI
         viewModelScope.launch {
             val shopInfo = ShopInfo(shopName = shopName, promptPayId = promptPayId)
             shopInfoDao.insertOrUpdate(shopInfo)
+            onSaved()
         }
     }
 }
